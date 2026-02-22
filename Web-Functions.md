@@ -52,7 +52,7 @@ This capability proves invaluable in everyday situations where information trapp
 
 ---
 
-**If You do use ScrapingAnt, please consider signing up woth this affiliate link. All proceeds go to continued developement of this software.  Thank you. [Scraping Ant Affiliate](https://scrapingant.com/?ref=zmywy2i)**
+**If You do use ScrapingAnt, please consider signing up with this affiliate link. All proceeds go to continued developement of this software.  Thank you. [Scraping Ant Affiliate](https://scrapingant.com/?ref=zmywy2i)**
 
 ### def ScrapingAnt(url,userhome=None):
 

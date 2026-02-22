@@ -52,6 +52,8 @@ This capability proves invaluable in everyday situations where information trapp
 
 ---
 
+**If You do use ScrapingAnt, please consider signing up woth this affiliate link. All proceeds go to continued developement of this software.  Thank you. [Scraping Ant Affiliate](https://scrapingant.com/?ref=zmywy2i)**
+
 ### def ScrapingAnt(url,userhome=None):
 
 The ScrapingAnt function serves as a reliable tool for accessing web content that might otherwise be difficult to retrieve. It acts like a specialized helper that navigates the complexities of modern websites on your behalf. Many sites employ measures to block automated access, making it challenging to gather information directly. This function quietly handles those obstacles by connecting to an external service designed specifically for this purpose, ensuring you receive the requested page content without needing to manage technical hurdles yourself.

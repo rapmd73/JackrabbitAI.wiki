@@ -65,7 +65,7 @@ Returns `None`.
 
 ---
 
-## def ReadFile2List(fname,Unique=True,Delimiter=\n,ForceLower=False,ForceUpper=False,NoStripEmpty=False):
+## def ReadFile2List(fname, Unique=True, Delimiter="\n", ForceLower=False, ForceUpper=False, NoStripEmpty=False):
 
 ### Non-technical
 This function takes a text file and transforms its content into a clean, organized list where each distinct piece of information appears just once, automatically skipping any blank lines while giving you simple choices to control whether everything shows up in lowercase letters, uppercase letters, or exactly as written, making it effortless to prepare data for further use without worrying about duplicates or inconsistent formatting.

@@ -10,64 +10,87 @@ Whether you're keeping track of personal projects, organizing work materials, or
 
 ---
 
-## Functions
+## def mkdir(fn):
 
-### def mkdir(fn):
+### Non-technical
+This function ensures that a specific storage location for your files is properly prepared by automatically setting up the necessary folders if they haven't been created yet, so you can immediately start saving your work without encountering errors about missing directories.
 
-The mkdir function serves as a practical helper for managing digital storage spaces on your computer. Imagine you are preparing to save important documents but realize the specific folder you planned to use does not exist yet. This function quietly checks whether that designated location is ready to receive files. If the folder is missing, it automatically constructs the entire pathway of directories needed, ensuring every step from the main drive down to your intended destination is properly established. This happens seamlessly in the background without requiring manual intervention, making it especially valuable for programs that handle file organization automatically.
+### Technical
+* `fn`: A string representing the full path to the desired storage location. The function creates this directory and any required parent folders if they don't already exist, ensuring the path is ready for file operations.
 
-This tool addresses a common hiccup in digital workflows where applications might fail simply because their expected storage location hasn't been created beforehand. By proactively verifying and building necessary folders, it prevents frustrating errors that could disrupt tasks like saving reports, storing images, or archiving data. The function handles complex directory structures effortlessly-whether you need a single new folder or a nested sequence like "projects/client_a/reports"-all while avoiding conflicts if the path already exists. This reliability means developers can focus on their core tasks without worrying about foundational storage setup.
-
-In everyday computing scenarios, this function acts like a thoughtful assistant that prepares your digital workspace before you begin working. It ensures that when your programs attempt to write files or organize information, they always have a proper home waiting for them. This small but crucial step contributes significantly to smoother operations across various applications, from simple scripts to complex data processing systems. Ultimately, it embodies the principle that anticipating basic infrastructure needs leads to more robust and user-friendly software experiences, quietly supporting countless behind-the-scenes operations that keep digital workflows running without interruption.
-
----
-
-### def ReadFile(fn,binary=False):
-
-The ReadFile function serves as a straightforward tool for accessing information stored within files on your computer. Imagine you have a document, whether it's a simple text note or a more complex data file, and you need to retrieve its contents. This function acts like a helpful assistant that opens the file for you, carefully reads everything inside, and then hands it back in a usable form. It handles the technical details behind the scenes so you don't have to worry about how files are accessed, making it easy to incorporate into larger tasks where file data is needed. The function is designed to be gentle with your system resources, ensuring files are properly closed after reading to prevent any digital clutter.
-
-When using this function, you have a simple choice to make about how the file should be interpreted. For everyday text files like stories, logs, or configuration settings, it reads the content as plain text and tidies up any unnecessary spaces at the beginning or end. This makes the information clean and ready for immediate use. Alternatively, if you're working with special file types such as images, audio clips, or program data that aren't meant to be read as ordinary text, you can switch to binary mode. In this mode, the function preserves every exact detail of the file's structure without any alterations, which is essential for handling non-textual information correctly. This flexibility allows the same tool to work reliably across many different kinds of files you might encounter.
-
-If the file you're trying to read doesn't exist or can't be found, the function handles this gracefully without causing disruptions. Instead of creating errors that might stop your work, it simply indicates that nothing was available by returning a special value meaning empty or absent. This thoughtful approach lets your programs continue running smoothly while giving you clear information about whether the file was successfully accessed. Whether you're building a small personal script or part of a larger system, this function provides a dependable way to bring file contents into your digital workspace with minimal fuss and maximum reliability.
+### Returns
+Returns `None`.
 
 ---
 
-### def AppendFile(fname,text):
+## def ReadFile(fn,binary=False):
 
-The AppendFile function serves as a straightforward tool for adding new content to the end of an existing file. Imagine you're keeping a daily journal where each entry builds upon the previous ones. Instead of rewriting the entire journal every time you want to add a new thought, this function simply tucks your latest words onto the existing pages. It handles the technical details quietly in the background, ensuring your new text appears exactly where you'd expect-right after the last character of the current file-without disturbing any prior content. This makes it particularly valuable for tasks like maintaining logs, recording ongoing observations, or gradually building documents where preserving historical information matters.
+### Non-technical
+When you need to access the information stored in a file, this function will retrieve it for you, ensuring that any extra blank space at the start or end is removed for regular text documents, and if the file cannot be located, it will indicate this by providing no data.
 
-When you use this function, you provide two essential pieces: the name of the file you're working with and the fresh text you wish to include. The function then carefully opens the file in a special mode that positions the cursor at the very end, ready to accept new material. It writes your provided text directly into this space, much like a scribe adding lines to the bottom of a parchment scroll. Once the addition is complete, it properly seals the file shut to prevent any data loss, ensuring your system resources are freed up immediately. This process happens swiftly and reliably, whether you're appending a single sentence or several paragraphs of information.
+### Technical
+* `fn`: A string representing the file path to read; the result depends on whether a file exists at this location, returning its content if present or nothing if absent.
+* `binary`: A boolean value (defaulting to False) that determines the format of the returned content: when True, the content is provided as raw binary data, and when False, it is delivered as cleaned text with unnecessary spacing removed.
 
-This functionality proves especially handy in real-world scenarios where information accumulates over time. Picture a weather station that records temperature readings every hour; each new measurement gets neatly appended to the day's file without requiring the entire dataset to be reprocessed. Similarly, software developers often use such tools to maintain error logs that grow throughout an application's runtime, with each new issue stamped chronologically at the end. By focusing solely on extending files rather than replacing them, AppendFile provides a gentle, non-disruptive way to preserve the continuity of your data while effortlessly incorporating new elements exactly where they belong.
-
----
-
-### def WriteFile(fn,data):
-
-The WriteFile function serves as a straightforward tool for saving information to a digital storage location on your computer. Imagine you have a piece of writing or data you want to preserve for later use-this function acts like a helpful assistant that takes your content and places it neatly into a specified file. It handles the entire process quietly behind the scenes, ensuring your material is stored exactly as you provided it without any alterations or additions. This makes it particularly useful when you need to create new documents or replace existing ones with fresh content, such as updating a report or saving progress in a project.
-
-When you use this function, it begins by preparing the designated file as a clean slate, ready to receive your information. If the file already exists, it carefully erases any previous contents to make room for the new material you're providing. The function then writes your data into this space character by character, maintaining the original structure and formatting you intended. Once the writing process completes successfully, it securely closes the file to prevent any accidental changes or data loss, ensuring everything remains intact until you access it again.
-
-This tool shines in everyday situations where simplicity and reliability matter most. Picture drafting a letter, recording notes from a meeting, or storing configuration settings for an application-WriteFile handles these tasks without fuss. It works silently in the background of larger programs, allowing developers to focus on creating features rather than managing storage details. While it doesn't include advanced features like error recovery or special formatting, its no-nonsense approach makes it a dependable choice for basic writing needs across countless applications and workflows.
+### Returns
+Returns a string (with leading and trailing whitespace stripped) if the file exists and `binary` is False, a bytes object if the file exists and `binary` is True, or `None` if the file does not exist.
 
 ---
 
-### def ReadFile2List(fname,Unique=True,Delimiter="\n",ForceLower=False,ForceUpper=False,NoStripEmpty=False):
+## def AppendFile(fname,text):
 
-This function provides a straightforward way to load text from a file and organize it into manageable pieces for further use. Imagine you have a simple text document filled with entries like names, settings, or other textual information. Instead of dealing with the entire file as one big block, this tool automatically breaks it down into individual segments you can work with more easily. By default, it treats each line in the file as a separate item, but you can adjust how it splits the content if your data uses different separators like commas or semicolons. If the file you specify doesn't exist, the function quietly returns nothing instead of causing errors, making it reliable for everyday tasks.
+### Non-technical
+This function allows you to add your written content to the end of an existing document while keeping all previous information intact, and if the document doesn't exist yet, it automatically creates a new one to store your content without affecting anything else you've previously written.
 
-You have several practical options to shape how the content appears once loaded. For instance, you might want to clean up the data by removing blank lines that serve no purpose, which the function does automatically unless you tell it otherwise. There are also simple switches to control letter casing throughout your text. If you need everything in lowercase for consistency, like standardizing email addresses, you can flip that setting on. Similarly, an uppercase option helps when dealing with codes or identifiers that require capital letters. Another handy feature automatically eliminates duplicate entries, ensuring each item appears only once in your final collection, which is perfect for creating clean reference sets without repetition.
+### Technical
+*   `fname`: A string representing the path and name of the document where content will be added; determines which document receives the new text or gets created if missing.
+*   `text`: A string containing the content to be inserted at the end of the document; directly becomes the new material appended to the existing content.
 
-The function works through your file methodically behind the scenes. First, it checks whether the file is present and readable. Once confirmed, it carefully splits the content based on your chosen separator, then trims away any empty segments unless you've requested to keep them. Next, it applies your letter case preferences uniformly across all items. Finally, if duplicates should be avoided, it scans through the results to keep only unique entries while preserving their original order. This step-by-step processing happens efficiently without overwhelming your system, making it suitable for both small configuration files and moderately sized data collections.
-
-People often use this tool when setting up applications that rely on external text files for configurations or data sources. It simplifies tasks like loading allowed usernames from a text file while ignoring duplicates and case differences, or preparing a clean set of keywords for analysis. The flexibility in handling separators means it adapts well whether your data comes in line-by-line format or packed into single lines with custom delimiters. Because it handles common cleanup steps automatically, you spend less time writing repetitive code for basic file processing and more time focusing on what to do with the organized information once it's ready.
+### Returns
+Returns `None`.
 
 ---
 
-### def ReadTokens(gid=None,userhome=None):
+## def WriteFile(fn,data):
 
-The ReadTokens function serves as a reliable gateway for programs to access their essential configuration settings stored securely in token files. Imagine it as a specialized keymaster that retrieves important access credentials or settings needed for a program to interact with external services or systems. Instead of hardcoding sensitive information directly into the software, this function quietly fetches these details from a dedicated file, keeping the main program clean and adaptable. It handles this task with care, ensuring that applications can start up smoothly only when all necessary configuration pieces are properly in place.
+### Non-technical
+This function takes your information and stores it safely inside a designated file on your computer, completely replacing any previous contents so the file now holds only the new details you provided without leaving behind old material.
 
-When called, the function determines exactly where to look for these token files based on simple instructions provided through its parameters. If a specific identifier is given, it searches for a file named after that identifier; otherwise, it intelligently uses the program's own name to find the matching configuration file. There's also flexibility to point it toward a custom storage location if needed, making it adaptable to different computer setups. The function checks this designated spot thoroughly, and if the expected token file isn't found, it immediately alerts the user with a clear message about the missing file and stops further execution to prevent potential issues down the line.
+### Technical
+* `fn`: A string representing the full path and name of the file where content will be stored, determining exactly which file gets created or overwritten on your system.
+* `data`: A string containing the specific text content to be saved, which becomes the sole information present in the file after the operation completes.
 
-Once the token file is located, the function carefully reads its contents, expecting them to be structured in a common format called JSON that organizes settings clearly. If the file's structure appears damaged or incorrect, the function provides a straightforward explanation about the formatting problem before pausing the program. For valid files, it goes a step further by recognizing special instructions within the tokens-specifically, any setting marked to pull information from the computer's system environment. In these cases, it seamlessly substitutes placeholder text with actual values from the system's background settings, ensuring the program receives current and accurate configuration details. The end result is a neatly organized collection of settings ready for the program to use, delivered only when everything checks out perfectly.
+### Returns
+Returns `None`.
+
+---
+
+## def ReadFile2List(fname,Unique=True,Delimiter=\n,ForceLower=False,ForceUpper=False,NoStripEmpty=False):
+
+### Non-technical
+This function takes a text file and transforms its content into a clean, organized list where each distinct piece of information appears just once, automatically skipping any blank lines while giving you simple choices to control whether everything shows up in lowercase letters, uppercase letters, or exactly as written, making it effortless to prepare data for further use without worrying about duplicates or inconsistent formatting.
+
+### Technical
+* `fname`: String specifying the file path to read; the content of this file becomes the source for the resulting list.
+* `Unique`: Boolean determining whether duplicate entries are removed from the final list when set to True.
+* `Delimiter`: String character or sequence used to split the file content into individual list items; defaults to line breaks.
+* `ForceLower`: Boolean that converts all list items to lowercase letters when enabled.
+* `ForceUpper`: Boolean that converts all list items to uppercase letters when enabled.
+* `NoStripEmpty`: Boolean controlling whether empty lines remain in the list; when True preserves them, otherwise removes them.
+
+### Returns
+Returns a list of strings containing the processed file content, or `None` if the specified file does not exist.
+
+---
+
+## def ReadTokens(gid=None,userhome=None):
+
+### Non-technical
+This function helps you securely access your stored credentials by automatically locating and reading the correct configuration file on your computer, intelligently replacing any placeholder references with actual values from your system's environment settings, and providing immediate, clear feedback if anything is missing or incorrectly formatted to ensure your work proceeds smoothly without unexpected interruptions.
+
+### Technical
+* `gid`: Represents a custom identifier for selecting a specific token file; expected to be a string. When provided, the function uses this identifier to locate the corresponding token file instead of defaulting to the current program's name.
+* `userhome`: Represents a custom directory path for token storage; expected to be a string. When provided, the function searches for token files in this specified directory rather than the default system location.
+
+### Returns
+Returns a dictionary containing token names as keys and their resolved values as strings, where environment variable placeholders have been substituted with actual system values.

@@ -8,118 +8,151 @@ What makes this library special is how it adapts to whatever you throw at it. Pa
 
 ---
 
-## Functions
+## def DecodeHashCodes(input_string):
 
-### def DecodeHashCodes(input_string):
+### Non-technical
+This function takes any text that might contain special numeric codes representing letters or symbols and automatically converts those codes into the actual readable characters they stand for, ensuring the text appears correctly formatted and easy to understand without any hidden encoding issues.
 
-The DecodeHashCodes function serves as a helpful translator for digital text, quietly working behind the scenes to make content more readable and natural. When text travels across the internet or between different systems, special characters like letters with accents, currency symbols, or even basic punctuation sometimes get converted into numeric codes for safe transmission. These codes appear as odd sequences such as &#65; which actually represents the letter A. This function patiently examines any given piece of text, spotting these numeric placeholders and seamlessly replacing them with the familiar characters they stand for, so what was once garbled becomes clear and ordinary.
+### Technical
+*   `input_string`: A string containing text that may include numeric character references (such as `&#65;`); the function processes this text to replace each reference with its corresponding character, resulting in clean, human-readable output where symbols and letters display properly.
 
-Think of it like receiving a handwritten note where someone used secret symbols for certain words-it might say "Hello &#33;" instead of "Hello!" The function acts as a kind interpreter, recognizing that &#33; is just the number code for an exclamation mark and swapping it back to the proper symbol. This is especially valuable when processing content from websites, emails, or documents where such encoding happens automatically to prevent technical glitches. Without this quiet correction, text might display strangely with random number sequences instead of proper punctuation or special characters, making it harder to understand at a glance.
-
-What makes this function particularly thoughtful is how it handles mistakes gracefully. If it encounters a code that doesn't make sense-like &#abc; where letters appear instead of numbers-it simply leaves that portion untouched rather than causing errors. This careful approach ensures that only valid numeric codes get converted while preserving the rest of the text exactly as it is. By smoothing out these invisible technical wrinkles, the function helps present information in a clean, human-friendly way that feels natural to read, whether you're viewing a webpage, a document, or any digital content that's been through the encoding process.
-
----
-
-### def yttags2text(url,userhome=None):
-
-The yttags2text function serves as a helpful tool for anyone wanting to quickly discover the keywords associated with a YouTube video. By simply providing a YouTube link, this function quietly works behind the scenes to identify and return the specific tags the video creator attached to their content. These tags are essentially descriptive words or phrases that help categorize the video, making them valuable for understanding the video's subject matter or themes without needing to watch it. The process feels effortless from a user's perspective, requiring only the paste of a standard YouTube address to begin.
-
-When you share a YouTube URL with this function, it carefully examines the link to pinpoint the unique video identifier embedded within it. Using this identifier, the function then connects to YouTube's public information system to retrieve the video's details. Among these details, it specifically looks for the list of tags the uploader included when publishing their content. If the video exists and contains tags, the function neatly presents them as a clean, readable list where each tag appears on its own line. This format makes it easy to scan and use the information for various purposes like research, content analysis, or personal reference.
-
-In cases where a video lacks tags or cannot be located, the function handles the situation gracefully by returning a clear placeholder message instead of causing confusion. It operates reliably within YouTube's public data framework, meaning it only accesses information already visible to regular viewers. This approach ensures privacy is respected while still delivering useful metadata about videos. Whether you're exploring content trends or simply curious about how a video is categorized, this tool provides straightforward access to that layer of information with minimal effort required from you.
+### Returns
+Returns a string containing the input text with all numeric character references (e.g., `&#65;`) converted to their corresponding characters.
 
 ---
 
-### def youtube2text(video_url,retry=3):
+## def yttags2text(url,userhome=None):
 
-The youtube2text function serves as a helpful tool that transforms spoken content from YouTube videos into readable text format. Imagine you've found an interesting educational video or interview online and want to reference what was said without having to watch the entire thing again. This function quietly works behind the scenes to extract the spoken words from the video, creating a written version you can read, search, or save for later. It handles the technical details of connecting to YouTube's systems so you don't have to worry about the complexities of video platforms or APIs.
+### Non-technical
+This function takes a YouTube video link and retrieves the descriptive keywords associated with that video, presenting them in a clean, readable format where each keyword appears on its own line; if the video cannot be located or lacks these keywords, it clearly indicates that the information is unavailable without requiring any technical setup from the user.
 
-When you provide a YouTube link to this function, it first identifies the unique video identifier hidden within the web address, regardless of whether the link comes from the standard YouTube website, a shortened youtu.be address, or even embedded video formats. The function then attempts to retrieve the video's transcript, which is essentially the written record of everything spoken in the video. Understanding that internet connections can sometimes be unreliable, it includes a built-in retry mechanism that patiently tries multiple times to fetch the transcript before giving up, making it more dependable than a simple one-attempt approach.
+### Technical
+*   `url`: A string representing the full web address of a YouTube video; the function uses this to identify the specific video and extract its associated keywords.
+*   `userhome`: An optional string specifying a custom directory path for accessing API authentication tokens; if provided, it directs the function to use tokens from this location instead of the default, which may be necessary if standard configuration files are unavailable.
 
-Once the spoken content is successfully retrieved, the function carefully assembles all the individual speech segments into a continuous, readable format. It preserves the natural flow of conversation while removing the technical markers that normally separate spoken phrases in video transcripts. The final output begins with a clear label indicating this is a video transcript, followed by the actual content in plain text that anyone can read without special software. This makes it particularly useful for researchers, students, or content creators who need to work with video content in written form for quoting, analysis, or accessibility purposes.
-
-The beauty of this function lies in its simplicity from the user's perspective. You simply provide a YouTube link, and it returns the spoken content as text, handling all the technical hurdles automatically. It works with most videos that have available transcripts, whether they're created by YouTube's automatic speech recognition system or provided by the video creator themselves. This transforms video content into a format that's easier to search, quote, translate, or integrate into other documents, bridging the gap between audiovisual media and traditional text-based information.
-
----
-
-### def PDF2Text(pdf_buffer):
-
-The PDF2Text function serves as a digital translator for PDF documents, converting their visual content into plain text that computers and people can easily work with. Instead of requiring a physical file saved on your computer, it accepts the raw data of a PDF directly from memory, making it ideal for handling documents that arrive through email, web downloads, or other digital channels without cluttering your storage. This approach allows seamless integration into workflows where documents flow between systems, such as when processing attachments in messaging apps or analyzing reports pulled from online sources.
-
-When you provide a PDF to this function, it carefully examines each page like a meticulous reader, extracting every word, number, and symbol while preserving their original order. It handles complex layouts by following the natural reading sequence-left to right and top to bottom-so paragraphs and headings maintain their intended structure. The result is a clean, continuous block of text that captures the essence of the document without carrying over visual elements like fonts, colors, or images. This transformed content gets a simple label at the beginning identifying it as originating from a PDF, helping users quickly recognize its source during further processing.
-
-This capability proves invaluable in everyday situations where information trapped in PDFs needs to become actionable. Imagine sorting through dozens of scanned contracts to find specific clauses, or feeding research papers into tools that summarize key points-this function unlocks that text for searching, analyzing, or repurposing. By turning static document snapshots into flexible digital text, it bridges the gap between traditional paperwork and modern digital workflows, empowering users to work smarter with the documents they encounter daily. The simplicity of its operation hides sophisticated behind-the-scenes work, delivering reliable results whether handling a single-page receipt or a hundred-page manual.
+### Returns
+Returns a string containing newline-separated video tags when available, the string '{[(*VNF*)]}' when the video is not found or an error occurs during retrieval, or `None` when the video is found but has no tags assigned.
 
 ---
 
-**If You do use ScrapingAnt, please consider signing up with this affiliate link. All proceeds go to continued developement of this software.  Thank you. [Scraping Ant Affiliate](https://scrapingant.com/?ref=zmywy2i)**
+## def youtube2text(video_url,retry=3):
 
-### def ScrapingAnt(url,userhome=None):
+### Non-technical
+This function takes a YouTube video link and retrieves the spoken words from the video as readable text, automatically trying multiple times if needed to ensure it successfully captures the complete dialogue, which it then presents in a clean format starting with a clear label so you can easily understand what you're reading without any extra formatting or technical elements.
 
-The ScrapingAnt function serves as a reliable tool for accessing web content that might otherwise be difficult to retrieve. It acts like a specialized helper that navigates the complexities of modern websites on your behalf. Many sites employ measures to block automated access, making it challenging to gather information directly. This function quietly handles those obstacles by connecting to an external service designed specifically for this purpose, ensuring you receive the requested page content without needing to manage technical hurdles yourself.
+### Technical
+*   `video_url`: A string representing the complete web address of a YouTube video, required to identify which specific video's spoken content should be extracted and converted to text.
+*   `retry`: An integer specifying how many times the function should attempt to fetch the transcript when encountering temporary issues, with a default value of 3 meaning it will try up to three times before stopping.
 
-When you provide a web address to this function, it securely reaches out to the ScrapingAnt service using your personal access credentials. These credentials are safely stored and retrieved only when needed, maintaining your privacy and security throughout the process. The function then patiently waits while the service fetches the complete webpage, including all visible text and structure, as if a regular browser had loaded it. This approach bypasses common restrictions that might prevent standard tools from accessing the information you need.
-
-If everything proceeds smoothly, the function delivers the clean, readable content of the webpage directly to you. Should any unexpected issue arise during the process-such as network problems or an inaccessible website-the function gracefully steps back without causing disruption, simply indicating that no content could be retrieved. This thoughtful design ensures your workflow continues uninterrupted while providing consistent access to web information for your projects or research needs.
-
----
-
-### def StripHTML(htmlbuf):
-
-The StripHTML function serves as a digital cleanup tool for web content. Imagine you've copied text from a website, but it comes with all sorts of invisible formatting codes that make it messy when you try to use it elsewhere. This function acts like a careful editor that removes all those behind-the-scenes instructions while preserving the actual words you want to keep. It takes any chunk of web page code and transforms it into clean, readable text that looks natural to human eyes rather than computer systems.
-
-When you give this function a piece of HTML, which is the language websites use to structure their content, it systematically identifies and removes unnecessary elements. First, it eliminates the entire header section of the webpage, which typically contains metadata and instructions not meant for readers. Then it removes blocks of code that control how pages look or behave, such as style sheets and interactive scripts. The function handles hyperlinks thoughtfully by keeping the visible text people click on while discarding the technical link addresses. What remains after these steps is still somewhat messy with leftover formatting tags that aren't visible in browsers.
-
-The final stage of processing polishes the text to make it truly readable. The function replaces clusters of spaces and line breaks with single spaces, trims any excess whitespace from the beginning and end, and ensures the text flows naturally. This results in content that reads smoothly without awkward gaps or unexpected formatting. People find this particularly helpful when they need to extract information from web pages for research, documentation, or when preparing content for systems that don't understand web formatting. The end product is plain text that maintains the original message's meaning while being ready for everyday use in documents, notes, or other applications that work with straightforward writing rather than complex web code.
+### Returns
+Returns a string beginning with "Video Transcript: " followed by the complete text of the video's spoken content if successful, or returns `None` if it cannot retrieve the transcript after the specified number of retry attempts.
 
 ---
 
-### def html2text(url,external=False,userhome=None,raw=False, ua=None):
+## def PDF2Text(pdf_buffer):
 
-The html2text function serves as a versatile tool for converting web content into readable plain text. Imagine you have a web address and want to extract just the meaningful words from that page without all the technical clutter of website code. This function handles that task automatically by visiting the specified URL and transforming whatever it finds there into clean, human-friendly text. It intelligently adapts to different types of online content, whether you're dealing with a standard news article, a YouTube video description, or even a downloadable PDF document linked online. The goal is to give you the essential written information in a straightforward format that's easy to read or use in other applications.
+### Non-technical
+This function takes a digital PDF document and transforms all the written words inside it into plain, readable text that you can easily copy, search, or analyze, adding a clear label at the beginning so you know exactly where the content came from without any confusing formatting or hidden elements.
 
-When you provide a URL to this function, it first checks if it's dealing with a YouTube video link. If so, it retrieves the video's spoken transcript, turning audio content into readable text. For other websites, it carefully loads the page using either built-in browser technology or an external service depending on your settings. If it encounters a PDF file instead of a regular webpage, it extracts all the text from the document pages. Throughout this process, the function filters out irrelevant elements like advertisements, navigation menus, and behind-the-scenes code that don't contribute to the actual content you'd want to read. It handles various technical challenges such as special character encoding and different website structures to ensure the output remains coherent.
+### Technical
+*   `pdf_buffer`: Represents the raw data of a PDF file provided as input; expected to be of type bytes; the function requires this specific format to process the document, and without valid PDF data, no text extraction can occur.
 
-You can customize how this function operates through several simple options. By choosing whether to use external services, you control how the page gets accessed which can help with websites that block standard requests. The userhome setting allows it to access your personal configuration when needed while the raw option lets you see the original webpage code if you prefer working with that instead of processed text. There's also flexibility in how the function identifies itself to websites through the user agent setting, which can prevent certain sites from blocking the request. These adjustments make the tool adaptable to different situations without requiring technical expertise to operate.
-
-The final output delivers neatly organized text that strips away unnecessary spaces and line breaks while preserving the core message of the original content. For regular webpages it prefixes the result with clear identification like Web Page Content followed by the cleaned text. You'll receive PDF documents with similar labeling to distinguish them from standard articles. In cases where no readable content can be found perhaps due to complex website protections or broken links the function will indicate this clearly rather than providing confusing partial results. This thoughtful approach ensures you get reliable, readable text from diverse online sources while handling the technical complexities behind the scenes.
-
----
-
-### def ExtractURLs(text):
-
-The ExtractURLs function serves as a helpful tool for identifying web addresses within any given block of written content. Imagine you have a long message, email, or document filled with text, and somewhere within it are links to websites. This function automatically scans through all that text to locate every instance where someone has included a proper web address starting with http or https. It works quietly in the background, carefully examining each word and phrase to spot these specific patterns that indicate a clickable link, without altering or affecting the original content in any way.
-
-This capability proves valuable in everyday situations where understanding the links present in communication matters. For instance, when reviewing a social media post or a customer message, it allows you to quickly see which websites someone might be referencing or sharing. Security teams might use it to check if suspicious links appear in communications, while researchers could employ it to catalog references in large collections of documents. The function handles its task efficiently by focusing only on standard web addresses, ignoring other types of information like email addresses or plain text mentions of websites without the proper http prefix, ensuring it returns only actual functional links.
-
-What makes this function particularly user-friendly is its simplicity and reliability in real-world scenarios. It doesn't require special formatting of the input text and works equally well whether the links are neatly presented or buried within messy, informal writing. The function understands that web addresses typically end when a space appears, so it accurately captures the full link even if it contains complex characters or subdirectories. By delivering a clean list of all discovered URLs, it provides a straightforward foundation for further actions like verifying link safety, analyzing communication patterns, or simply understanding which resources someone has referenced in their writing.
+### Returns
+Returns a string containing the extracted text from all pages of the PDF, prefixed with the label "PDF Content: ".
 
 ---
 
-### def Domain2IP(domain):
+## def ScrapingAnt(url,userhome=None):
 
-The Domain2IP function serves as a digital translator between familiar web addresses and the numerical identifiers that computers use to locate each other online. When given a domain name like example.com, it quietly performs the behind-the-scenes work of converting this human-friendly label into a string of numbers such as 93.184.216.34. This process resembles how a phone book transforms a person's name into their telephone number, allowing systems to pinpoint exact locations on the internet without requiring users to memorize complex numerical sequences. The function operates as a fundamental building block in network communication, enabling other security tools to examine the actual infrastructure behind a website rather than just its surface-level address.
+### Non-technical
+This function quietly handles the behind-the-scenes work of retrieving clean content from any website address you provide, using a specialized service that bypasses common obstacles like blocked requests or complex page structures, so you get the main text without needing to worry about technical setup or potential errors during the process.
 
-This translation capability becomes particularly valuable when assessing potential online threats. Security systems often need to investigate whether a suspicious website connects to servers with problematic histories, and IP addresses provide the concrete evidence required for such checks. By converting domains to their numerical equivalents, Domain2IP allows safety tools to cross-reference these addresses against databases tracking malicious activity. This step is crucial because cybercriminals frequently disguise harmful sites behind innocent-looking domain names, making the underlying IP address a more reliable indicator of potential danger than the domain itself might appear.
+### Technical
+*   `url`: A string representing the web address to scrape; required for identifying the target page and must be a valid URL format.
+*   `userhome`: An optional string specifying a custom directory path for authentication tokens; if omitted, defaults to a standard location and may affect access if tokens are stored elsewhere.
 
-When the function encounters difficulties resolving a domain-perhaps due to a misspelled address, temporary network issues, or a deliberately obscure domain-it handles these situations gracefully without causing disruptions. Instead of generating error messages that might confuse non-technical users or halt security processes, it simply returns no result. This silent failure mode ensures that the broader safety checking system can continue operating smoothly, treating unresolved domains as neutral cases rather than false alarms. The approach reflects a practical design philosophy where temporary lookup problems shouldn't derail important security assessments, allowing other verification methods to take precedence when domain translation proves impossible.
-
----
-
-### def ExtractDomains(url):
-
-The ExtractDomains function serves as a straightforward tool for identifying the core website address within any given web link. When you provide it with a full URL such as https://www.example.com/blog/post or even a more complex address with additional elements, it efficiently isolates the essential domain portion. This means it would return just "www.example.com" from the first example, focusing solely on the recognizable website name without the extra path details or protocol prefixes. Its role is similar to how your web browser automatically highlights the main domain in the address bar, helping users quickly recognize which site they're visiting.
-
-This capability becomes particularly valuable when analyzing links for safety and trustworthiness. By extracting the clean domain name, the function enables other security features in the system to check whether that specific website has been reported for malicious behavior. Security databases often track problematic sites by their core domain names rather than full page addresses, so having this simplified identifier allows the system to efficiently cross-reference against known threats. It's like giving security tools a clear, unambiguous name to look up in a safety directory rather than trying to interpret the entire complex address.
-
-The function handles this task with remarkable simplicity while accommodating various real-world URL formats. Whether dealing with standard addresses, international domains, or links containing port numbers, it consistently delivers the recognizable website portion that humans would associate with the site's identity. This reliability makes it an essential building block for features that protect users from harmful content, as it ensures security checks always operate on the correct, standardized representation of a website rather than getting confused by technical variations in how links might be structured. The result is a cleaner, more accurate foundation for evaluating online safety.
+### Returns
+Returns a string containing the scraped content from the specified URL if successful, or returns `None` if any error occurs during the scraping process.
 
 ---
 
-### def CheckAbuseIPDB(domain,userhome=None):
+## def StripHTML(htmlbuf):
 
-This function serves as a safety checkpoint for internet domains by verifying whether they might be linked to harmful online activities. It acts like a digital background investigator, quietly checking if a website's underlying infrastructure has been flagged for suspicious behavior in the past. When you provide a domain name such as example.com, the function discreetly examines its reputation without requiring any technical expertise from the user. This helps identify potentially risky websites before someone interacts with them, adding an invisible layer of protection during everyday internet browsing or email handling.
+### Non-technical
+This function takes any chunk of web content filled with hidden formatting codes and technical clutter, then carefully strips away all the invisible scaffolding like menus, scripts, and styling instructions to reveal only the clear, readable words underneath, smoothing out any messy spacing to deliver a clean, natural-looking paragraph ready for easy reading.
 
-The process begins by translating the human-readable domain into its numerical internet address, similar to converting a street name into GPS coordinates. Once it has this address, the function consults a specialized global database that tracks reported incidents of malicious activity like spamming or hacking attempts. This database aggregates reports from security professionals worldwide, creating a shared knowledge pool about troublesome internet locations. The function communicates with this database through a secure channel, ensuring the lookup happens efficiently while respecting privacy boundaries. If the domain's address appears in these records, the function notes how frequently it's been reported to gauge potential risk levels.
+### Technical
+* `htmlbuf`: A string containing raw HTML content to be processed. The function expects this input to represent standard web page structure, and its quality directly determines the output-poorly formed HTML may yield incomplete or messy text, while well-structured input produces polished readable content.
 
-After completing its investigation, the function provides a straightforward assessment of the domain's safety status. It clearly indicates whether the domain shows signs of past misuse and quantifies the level of concern based on community reports. This information helps users make informed decisions about whether to proceed with caution or avoid the domain entirely. In cases where the domain can't be checked-perhaps due to temporary network issues or unresolvable addresses-the function gracefully steps back without causing disruption, simply reporting that no verdict could be reached. Ultimately, this tool operates as a silent guardian, helping navigate the internet with greater confidence by leveraging collective security knowledge.
+### Returns
+Returns a string containing the purified plain text extracted from the input HTML, with all tags, scripts, styles, and excessive whitespace removed, condensed into a single clean paragraph with normalized spacing.
+
+---
+
+## def html2text(url,external=False,userhome=None,raw=False, ua=None):
+
+### Non-technical
+This function helps you grab readable text from websites and online content by visiting the provided web address and carefully pulling out the main information while ignoring unnecessary elements like menus, scripts, and styling. It automatically handles different types of online content including regular web pages, YouTube videos, and PDF documents, cleaning up the extracted text to make it easy to read and use for your purposes without any extra formatting or technical clutter.
+
+### Technical
+*   `url`: A string representing the web address to process; determines the source content to extract text from.
+*   `external`: A boolean value that, when set to `True`, uses an external service to fetch the content instead of the built-in browser; defaults to `False`.
+*   `userhome`: An optional string specifying a user-specific configuration directory; used when accessing tokens for external services; defaults to `None`.
+*   `raw`: A boolean value that, when set to `True`, returns the unprocessed HTML content instead of cleaned text; defaults to `False`.
+*   `ua`: An optional string representing a custom browser user agent to use when fetching content; defaults to a standard Chrome browser signature if not provided.
+
+### Returns
+Returns a string containing the extracted content prefixed with "Web Page Content:", "Video Transcript:", or "PDF Content:" depending on the source type, or returns `None` if no content could be retrieved or processed successfully.
+
+---
+
+## def ExtractURLs(text):
+
+### Non-technical
+This function carefully scans any block of written content to identify and collect all web addresses that begin with http or https, making it easy to see which links are embedded within the text without missing any or including unrelated information.
+
+### Technical
+*   `text`: The input content to search for web addresses; expected as a string; the function examines this text to find and return all valid URLs starting with http or https.
+
+### Returns
+Returns a list of strings, where each string represents a URL found in the input text.
+
+---
+
+## def Domain2IP(domain):
+
+### Non-technical
+This function takes a website address you provide and quietly checks what numerical internet location it points to behind the scenes; if the address is valid and reachable, it gives you that numerical location, but if there's any issue finding it-like a typo or temporary network problem-it simply returns nothing without making a fuss.
+
+### Technical
+*   `domain`: Represents the website address to convert to a numerical location; expected as a string (e.g., "example.com"); the function's ability to return a valid numerical location depends entirely on whether this address exists and can be found through standard internet lookup systems.
+
+### Returns
+Returns a string containing the numerical internet location (IP address) if the website address resolves successfully, otherwise returns `None`.
+
+---
+
+## def ExtractDomains(url):
+
+### Non-technical
+This function takes any web address you provide and neatly pulls out the main part that tells you which website it is, like turning a long address into just the recognizable name of the site without any extra details.
+
+### Technical
+* `url`: Represents the complete web address from which the domain will be isolated; expected to be a string; the result is directly derived from this input as the domain portion of the address.
+
+### Returns
+Returns a string containing the domain extracted from the provided URL.
+
+---
+
+## def CheckAbuseIPDB(domain,userhome=None):
+
+### Non-technical
+This function checks whether a website's address has been reported for harmful activities like scams or hacking by consulting a global database of known problematic server addresses. It quietly investigates the website you're curious about and tells you if it's considered risky to interact with, along with how certain that assessment is, so you can decide whether to proceed safely or avoid potential dangers.
+
+### Technical
+*   `domain`: A string representing the website address (like "example.com") to be checked for safety. This is required and must be a valid domain name format.
+*   `userhome`: An optional string specifying a custom directory path where security credentials are stored. If omitted, the function uses default system locations to find necessary access keys, which affects whether the safety check can be performed successfully.
+
+### Returns
+Returns a tuple containing two values: a boolean (or `None`) indicating whether the domain is flagged as abusive, and an integer representing the confidence score (0-100) of that assessment. Specifically, it returns `(True, score)` if abusive with the score value, `(False, 0)` if clean, or `(None, 0)` if the check couldn't be completed due to errors or invalid inputs.

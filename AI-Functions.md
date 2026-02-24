@@ -8,336 +8,534 @@ What makes this approach special is how it connects to many different AI service
 
 ---
 
-## Functions
+## class Agent:
 
-### def __init__(self,engine,model,maxtokens,encoding=None,persona=None,user=None,userhome=None,maxmem=100,freqpenalty=0.73,temperature=0.31,seed=0,timeout=300,reset=False,save=True,timing=True,isolation=False,retry=7,retrytimeout=37,maxrespsize=0,maxrespretry=7,maxrespretrytimeout=37,UseOpenAI=False):
+### Non-technical
+This code creates a smart assistant that can talk with different artificial intelligence systems, remembering past conversations to make interactions feel more natural and personal. It carefully manages how much information is shared with the AI at once to stay within technical limits, automatically saves conversation history so nothing gets lost between sessions, and can adjust its personality based on what the user prefers. The assistant handles all the complicated details behind the scenes like connecting to various AI services, measuring text length appropriately for each system, and retrying requests if connections are slow, so users can simply focus on having meaningful conversations without worrying about technical hurdles.
 
-This function sets up a smart assistant that can talk with different artificial intelligence services. Think of it like configuring a personal helper who knows how to work with various brainy systems behind the scenes. When you create this assistant, you decide which AI brain it will use, how much it can remember from your conversations, and how it should behave when talking with you. The setup process makes sure the assistant understands its role, whether it's supposed to be creative or stick to facts, and how patiently it should wait for answers from the AI services it contacts. It's like giving clear instructions to a new team member before they start working with you.
+### Technical
+*   `engine` is a string specifying which AI service provider to use (like OpenAI or Anthropic), determining which platform handles the conversation and affecting compatibility with other settings.
+*   `model` is a string identifying the specific AI model within the chosen service, influencing the quality and style of responses as different models have unique capabilities.
+*   `maxtokens` is an integer representing the maximum text length the AI can process at once, crucial for preventing errors when handling long conversations.
+*   `encoding` is an optional string that defines how text gets broken into units for processing, automatically set for some services but customizable for others.
+*   `persona` is an optional string that loads a predefined personality or role for the AI, shaping how it responds to create consistent character interactions.
+*   `user` is an optional string used to identify whose conversation history gets saved, allowing multiple users to have separate memory records.
+*   `userhome` is an optional string specifying a custom folder location for storing conversation data instead of the default directory.
+*   `maxmem` is an integer (default 100) setting how many previous conversation turns to remember, balancing context retention with memory usage.
+*   `freqpenalty` is a float (default 0.73) controlling how often the AI repeats itself, with higher values reducing repetition in responses.
+*   `temperature` is a float (default 0.31) adjusting response creativity, where lower values produce more predictable answers and higher values encourage novelty.
+*   `seed` is an integer (default 0) that makes responses reproducible when set to a specific value, useful for testing and consistency.
+*   `timeout` is an integer (default 300) defining how many seconds to wait for an AI response before trying again, preventing hangs during slow connections.
+*   `reset` is a boolean (default False) that clears previous conversation history when starting, useful for fresh interactions without old context.
+*   `save` is a boolean (default True) determining whether to store conversation history between sessions, with False creating temporary interactions.
+*   `timing` is a boolean (default True) enabling performance tracking to measure how long AI responses take, helpful for monitoring service quality.
+*   `isolation` is a boolean (default False) running the AI without accessing past conversations, creating self-contained single-question interactions.
+*   `retry` is an integer (default 7) setting how many times to attempt a failed request before giving up, improving reliability with unstable connections.
+*   `retrytimeout` is an integer (default 37) specifying seconds to wait between retry attempts, preventing overwhelming services with rapid retries.
+*   `maxrespsize` is an integer (default 0) limiting acceptable response length, with non-zero values rejecting unusually large outputs that might indicate errors.
+*   `maxrespretry` is an integer (default 7) determining retries specifically for oversized responses, working with the size limit parameter.
+*   `maxrespretrytimeout` is an integer (default 37) setting delay between size-related retry attempts, similar to regular retry timing but for response length issues.
+*   `UseOpenAI` is a boolean (default False) enabling OpenAI-compatible libraries for certain services, potentially improving compatibility with some AI providers.
 
-The function allows you to customize many aspects of how the assistant operates in ways that match your needs. You can tell it how much of your previous conversation to remember, whether to save those memories for next time, and how strictly to follow certain rules when generating responses. Settings like temperature control how imaginative the responses should be, while frequency penalty helps prevent the assistant from repeating itself too much. There are also practical settings for how long to wait when connecting to AI services, how many times to try again if something goes wrong, and whether to treat each conversation as completely separate from previous ones. These options work together to create an experience that can be as casual or as precise as you need it to be.
-
-What makes this setup particularly thoughtful is how it handles real-world challenges of working with AI services. It includes safeguards for when connections are slow or responses take too long, with built-in retries and timeouts that prevent the assistant from getting stuck waiting forever. The system also manages memory carefully, making sure conversations don't grow too long for the AI to handle while still preserving the most relevant parts of your discussion. Whether you're using this for quick one-off questions or maintaining an ongoing conversation, the setup ensures the assistant can adapt to different situations while keeping your experience smooth and reliable. This foundation allows the assistant to work effectively across various AI platforms while maintaining a consistent, user-friendly interaction style.
-
----
-
-### def SetEngine(self,engine):
-
-The SetEngine function serves as a simple yet powerful switch that allows the AI system to adapt to different artificial intelligence services. Imagine having a universal remote control that can work with various brands of televisions. This function operates similarly by letting users specify which AI provider they want to use at any given moment. When someone calls this function with a name like OpenAI or Cohere, the system immediately adjusts its internal settings to communicate properly with that specific service. It's like telling the system which language to speak when talking to different AI assistants, ensuring smooth and effective conversations without technical hiccups.
-
-This flexibility is crucial because different AI services have their own unique ways of processing information and understanding language. The function doesn't just change the name of the service being usedâ€”it also makes important behind-the-scenes adjustments to how the system counts and handles pieces of information. For certain services, particularly when using advanced models like GPT-4o, it automatically selects the most appropriate method for breaking down text into manageable units. This ensures that the system always uses the right measurement system for each AI provider, much like how a traveler might switch between metric and imperial measurements depending on which country they're visiting.
-
-The beauty of this function lies in how it contributes to the system's overall adaptability and user-friendliness. Instead of being locked into a single AI provider, users can seamlessly switch between different services based on their needs, preferences, or availability. This makes the system versatile enough to work in various situations while maintaining consistent performance. Whether someone wants to try a newer AI model for better results or switch to a different provider for cost reasons, this function handles all the technical details quietly in the background, allowing users to focus on their actual tasks rather than worrying about compatibility issues between different AI systems.
-
----
-
-### def SetModel(self,model):
-
-The SetModel function serves as a simple yet essential tool within the AI management system that allows users to specify which artificial intelligence model they want the system to utilize for generating responses. Imagine it as selecting which specialized expert you'd like to consult for a particular task - whether you need someone skilled in creative writing, technical analysis, or coding assistance. When you provide a model name to this function, the system quietly updates its internal settings to direct all future interactions through that specific AI model without requiring any restart or major reconfiguration of the entire system.
-
-This capability provides significant flexibility as different AI models possess unique strengths and specialties that make them better suited for particular types of work. The function operates seamlessly in the background, ensuring that when you switch models, the system automatically adjusts related parameters where necessary to maintain proper functionality. For instance, it coordinates with other parts of the system to ensure token counting methods and request formatting remain compatible with the newly selected model's requirements. This smooth transition process means users can experiment with various AI options to find the perfect match for their current project without disrupting their workflow or losing any context from previous interactions.
-
-The elegance of this simple function lies in how it supports the system's modular architecture, enabling the framework to adapt to the rapidly evolving landscape of artificial intelligence. As new and improved models become available, this function allows them to be integrated without requiring extensive modifications to the overall system. Users benefit from this forward-looking design by having the freedom to leverage the most appropriate AI technology for their specific needs, whether they're crafting stories, solving complex problems, or analyzing data, all while maintaining a consistent and familiar interface throughout their experience. This adaptability ensures the system remains relevant and useful as the field of artificial intelligence continues to advance.
-
----
-
-### def SetModel(self,maxtokens):
-
-The SetModel function serves as an important control mechanism within the AI management system, allowing users to define how much information the artificial intelligence can process in a single interaction. This function specifically establishes the upper boundary for what are known as tokens, which represent the fundamental building blocks of text that AI models understand and work with. Tokens can range from entire words to smaller linguistic components, and they form the basic currency through which AI systems measure and manage textual content. By adjusting this maximum token setting, users effectively determine the scope of conversations the AI can handle while maintaining optimal performance and resource usage.
-
-This capability plays a vital role in ensuring the AI system operates smoothly and efficiently across different scenarios. When working with various AI models, each has its own inherent limitations regarding how much text it can process at once, and exceeding these limits can lead to degraded performance or even system errors. The SetModel function acts as a safeguard that prevents such issues by establishing appropriate boundaries based on the specific model being used. It helps balance the need for comprehensive responses with practical constraints, ensuring that the AI remains responsive and reliable whether handling brief queries or more complex, multi-layered discussions that require maintaining substantial context.
-
-Within the larger framework of the AI management system, this function works seamlessly with other components that track conversation history and manage memory. When the token limit is adjusted, it influences how the system prioritizes which parts of a conversation to retain and which to set aside when space becomes limited. This creates a dynamic environment where the AI can maintain meaningful context without becoming overwhelmed by excessive information. The ability to modify this parameter gives users practical control over their interactions, allowing them to tailor the AI's behavior to suit different situations, whether they need quick, concise answers for everyday questions or more detailed, context-rich responses for complex inquiries. This flexibility makes the system adaptable to a wide range of applications while maintaining consistent performance.
+### Returns
+Returns `None`.
 
 ---
 
-### def SetEncoding(self,encoding):
+## def SetEngine(self,engine):
 
-The SetEncoding function serves as a simple yet important tool within the AI management system. It allows users to adjust how the system interprets and processes text when communicating with different artificial intelligence models. Think of it as changing the language dictionary that the system uses to break down conversations into understandable pieces. This becomes necessary because various AI services have their own unique ways of analyzing text, much like how different people might interpret the same sentence in slightly different ways.
+### Non-technical
+This function lets you switch between different intelligent assistants that can help with your tasks. When you choose a new assistant, the application automatically adjusts how it processes your messages to work optimally with that specific helper. For example, if you select a particular advanced assistant, it will configure the message handling method to ensure the best possible conversation quality. This makes it easy to work with various intelligent helpers without needing to manually tweak settings each time you change your preference.
 
-When working with multiple AI platforms, each one might require a specific approach to understand text properly. The SetEncoding function gives users the flexibility to match the system's text processing method to whatever AI service they're currently using. For instance, when switching between different versions of popular AI models, this function ensures that the system counts words and phrases correctly according to that particular model's expectations. This helps maintain smooth communication and prevents misunderstandings that could occur if the system were using the wrong text analysis method.
+### Technical
+* `engine` - A string representing the AI engine to use for processing requests. This parameter determines which backend service will handle AI operations and specifically affects the text encoding configuration, with special handling for the OpenAI engine to select appropriate tokenization settings based on the current model.
 
-The function operates quietly in the background, requiring just a single instruction to update the system's text processing approach. Users don't need to worry about the technical details of how different AI models interpret language; they simply tell the system which method to use, and it handles the rest. This seamless adjustment capability makes it easier to work with a variety of AI services without having to manually reconfigure the entire system each time. It's like having a universal translator that can instantly switch between different linguistic frameworks to ensure clear communication with any AI partner.
-
----
-
-### def FreqPenalty(self,freqpenalty):
-
-The FreqPenalty function serves as a tuning mechanism within the AI interaction system, allowing users to influence how the artificial intelligence handles word repetition in its responses. This feature operates behind the scenes as part of a larger framework designed to manage conversations with various language models. When someone adjusts the frequency penalty setting, they're essentially telling the AI how strictly it should avoid repeating words or phrases it has already used during a conversation. The system captures this preference through a simple numerical value that gets stored and applied whenever the AI generates text.
-
-This particular adjustment plays a subtle but important role in shaping the quality and character of AI-generated content. A higher frequency penalty encourages the AI to explore a wider vocabulary, making its responses feel more varied and potentially more creative. Conversely, a lower setting allows for more repetition, which can be beneficial when consistency in terminology matters, such as in technical explanations or when maintaining specific themes throughout a conversation. The beauty of this approach lies in its flexibilityâ€”it gives users the power to fine-tune the AI's behavior without needing to understand the complex algorithms working beneath the surface.
-
-Within the broader context of the AI management system, the FreqPenalty function works alongside other adjustable parameters like temperature and token limits to create a more personalized interaction experience. These settings collectively determine how the AI balances creativity with accuracy, how it manages conversation history, and how it responds to different types of queries. By providing this level of control through straightforward functions, the system empowers users to adapt the AI's behavior to suit their specific needs, whether they're crafting stories, seeking information, or engaging in complex problem-solving discussions. This thoughtful design reflects an understanding that different situations call for different conversational styles, and that users should have the ability to guide the AI's output in ways that feel natural and productive for their particular use case.
+### Returns
+Returns `None`.
 
 ---
 
-### def Temperature(self,temperture):
+## def SetModel(self,model):
 
-The Temperature function is a simple but important control within this AI management system. It allows users to adjust how creative or predictable the AI's responses will be. Think of it like a dial that controls the AI's imagination - turning it up makes the AI more spontaneous and varied in its answers, while turning it down makes it more focused and consistent. This single setting can dramatically change how the AI behaves during conversations, making it either more reliable for factual information or more inventive for creative tasks.
+### Non-technical
+This function lets you change which specific artificial intelligence brain your assistant uses to understand and respond to conversations, allowing you to switch between different specialized thinking styles that each have their own unique knowledge and problem-solving approaches for various types of discussions and tasks.
 
-Within the larger system, this function serves as a bridge between human preferences and machine behavior. When someone calls this function, they're essentially telling the AI how much freedom it should have when generating responses. The system captures this preference and stores it internally, ready to use whenever the AI needs to craft a reply. It's part of a thoughtful design that recognizes different situations call for different approaches - sometimes you want an AI that sticks strictly to facts, other times you prefer one that explores interesting possibilities.
+### Technical
+*   `model`: A string representing the name of the AI processing system to activate, directly determining the knowledge base and reasoning capabilities used during interactions.
 
-This temperature control reflects a deeper understanding of how people interact with artificial intelligence. Just as humans adjust their communication style depending on whether they're giving a formal presentation or having a casual chat, this function lets the AI adapt its personality to match the situation. A teacher might set a lower temperature when explaining complex concepts to ensure clarity, while a writer might increase it when seeking inspiration for a story. The beauty of this simple function is that it puts meaningful control in the hands of users without requiring technical expertise.
-
-The implementation of this function shows careful attention to the practical needs of AI interaction. By providing an easy way to modify this fundamental parameter, the system acknowledges that effective AI communication isn't one-size-fits-all. It empowers users to find that sweet spot between robotic predictability and chaotic randomness, creating conversations that feel both intelligent and appropriately human-like. This small adjustment capability ultimately helps build more natural, productive interactions between people and the artificial intelligence they're working with.
-
----
-
-### def Timeout(self,timeout):
-
-The Timeout function serves as a simple yet important control mechanism within the AI interaction system. It allows users to adjust how long the program will wait when trying to establish connections with various artificial intelligence services. Think of it like setting a timer for how patiently the system will try to reach out to these external AI providers before deciding to give up and try again or move on. This is particularly valuable because internet connections can sometimes be unpredictable, and AI services might occasionally take longer than expected to respond due to high demand or technical issues.
-
-In practical terms, this function gives developers and users flexibility in managing their expectations for response times. When working with multiple AI platforms simultaneously, each with its own reliability characteristics, being able to fine-tune timeout settings ensures the system remains responsive without being overly impatient. A shorter timeout might be preferred when quick responses are critical, while a longer timeout could be beneficial when dealing with more complex requests that naturally require more processing time from the AI services. This balance helps maintain a smooth user experience while preventing the system from getting stuck waiting indefinitely for a response that might never come.
-
-The beauty of this implementation lies in its simplicity and integration within the larger framework. Rather than requiring complex configuration each time a connection is attempted, the timeout value is stored as part of the agent's state, making it consistently available whenever the system needs to communicate with an AI service. This approach allows for dynamic adjustments during runtime, meaning applications can adapt their behavior based on current network conditions or specific task requirements without needing to restart or reconfigure the entire system. It's a small but thoughtful feature that contributes significantly to the overall robustness and user-friendliness of the AI interaction framework.
+### Returns
+Returns `None`.
 
 ---
 
-### def SetStorage(self,user=None,userhome=None):
+## def SetModel(self,maxtokens):
 
-The SetStorage function serves as a thoughtful organizer for where an AI system keeps its important records and performance logs. Imagine it as a personal assistant that carefully decides where to file away the AI's conversations and timing information based on who is using the system. This function quietly works behind the scenes to ensure that every interaction the AI has can be properly remembered and reviewed later, which is essential for maintaining continuity in conversations and understanding how the AI is performing over time.
+### Non-technical
+This function adjusts how much information the AI assistant can process at one time by setting a limit on the amount of text it handles during conversations. When you use this feature, you're telling the system how much content it should consider when forming responses, which helps balance between getting detailed answers and keeping interactions efficient. By modifying this setting, you can control whether the AI focuses on concise exchanges or takes more context into account when responding to your questions.
 
-When someone begins using the AI system, this function checks whether they have a specific user profile or if they're accessing the system anonymously. If a user has provided their home directory location, the function respectfully uses that space to store all memory files, making sure everything stays neatly within their personal workspace. For regular users without a specified home directory, it thoughtfully places these records in the standard hidden folder within their home directory where personal application data typically resides. And for those just trying out the system without logging in, it creates a neutral storage space that doesn't mix up different anonymous sessions.
+### Technical
+*   `maxtokens`: An integer value representing the maximum number of text units the AI model can process in a single interaction. This parameter directly determines how much conversation history and context the system retains when generating responses, with higher values allowing for more comprehensive but potentially slower interactions.
 
-The function handles these storage decisions with care to maintain privacy and organization. It ensures that each user's conversation history remains separate from others, preventing any accidental mixing of personal interactions. By creating the necessary folders when they don't exist, it prepares a clean, organized space before any information gets stored. This attention to detail means the AI can reliably recall previous conversations when appropriate, while also tracking how long responses take to help improve performance over time. The system essentially builds a comfortable, personalized filing cabinet for each user's AI experiences without ever making the user aware of these organizational efforts.
-
----
-
-### def Reset(self):
-
-The Reset function serves as a fresh start button for the AI conversation system. When activated, this function completely clears away all previous interactions and memories that the AI has accumulated during its conversations. It's like giving the AI a clean slate, wiping the mental whiteboard entirely so that new discussions can begin without any influence from past exchanges. This capability is particularly valuable when users want to have a completely new conversation that isn't colored by previous topics or when they need to ensure privacy by removing any stored conversation history.
-
-Imagine having a conversation with someone who remembers everything you've ever discussed, and then deciding you want to start over as if meeting for the first time. The Reset function provides exactly this experience with the AI system. It doesn't just hide previous conversationsâ€”it thoroughly erases them from both active memory and permanent storage. The function accomplishes this by emptying the internal memory structure that tracks conversation history and simultaneously deleting the physical file where these conversations are saved on the computer's storage. This dual approach ensures that no trace of previous interactions remains to influence future conversations.
-
-This functionality addresses important practical and privacy considerations in AI interactions. Sometimes conversations take unexpected turns, or users might share information they later prefer not to have retained. The Reset feature gives users control over their digital footprint with the AI, allowing them to maintain boundaries between different types of conversations. It also helps when testing the AI's behavior or when switching between different conversation contexts that require distinct approaches. By providing this clean break capability, the system respects the natural human tendency to separate different types of discussions while maintaining the flexibility to either build upon previous context or start completely fresh as needed.
+### Returns
+Returns `None`.
 
 ---
 
-### def Get(self):
+## def SetEncoding(self,encoding):
 
-The Get function serves as a thoughtful curator of conversation history within the AI interaction system. Rather than presenting the full complexity of stored dialogue, it carefully selects only the essential elements needed for ongoing communication. This function takes the complete record of past exchanges and distills them down to their purest form, preserving just who said what without the technical details that supported those interactions. It's like preparing a clean transcript from a detailed meeting log, removing all the behind-the-scenes annotations while keeping the actual conversation intact. This streamlined version becomes the foundation for continuing meaningful dialogue with the artificial intelligence.
+### Non-technical
+This function lets you determine how the system should interpret and process written language by selecting a specific text format standard. When you choose a particular way to represent text characters, the system updates its internal settings to properly handle all special symbols, letters, and language structures according to that standard, ensuring clear and accurate communication regardless of the language or special characters being used.
 
-This approach proves valuable because different parts of the system require different levels of detail about past conversations. While the system's memory component tracks extensive information about each message including technical specifications and token counts, the actual AI models only need to understand the flow of conversation through roles and content. By creating this simplified view, the Get function acts as an important translator between the system's comprehensive memory storage and the AI's need for clean, focused context. It ensures that when the AI considers previous interactions, it receives information in the precise format it expects, without being distracted by metadata that would be irrelevant to its response generation process.
+### Technical
+*   `encoding`: Represents the text format standard that determines how characters are converted to numerical values for processing. Expected as a string value (like "utf-8" or "cl100k_base"). Setting this parameter directly controls how the system understands and generates text, affecting compatibility with different AI models and ensuring proper handling of special characters across various languages.
 
-Within the broader architecture of this AI management system, the Get function represents a crucial bridge between memory preservation and active conversation. It enables the system to maintain rich, detailed records of interactions for its own operational needs while simultaneously providing AI services with the clean, standardized input they require. This separation of concerns allows the system to be both sophisticated in its internal operations and compatible with various AI platforms that might have different technical requirements. The function's simplicity belies its importance in maintaining smooth, continuous conversations where the AI can properly build upon previous exchanges without being burdened by unnecessary technical details about how those exchanges were processed and stored.
-
----
-
-### def Put(self,role,data):
-
-The Put function serves as a memory keeper for conversations between users and artificial intelligence systems. Imagine it as a digital notebook that carefully records each exchange in a dialogue, noting not just what was said but also important contextual details about how the conversation should be understood. When someone speaks to the AI or the AI responds, this function captures those words and tucks them away in an organized way, making sure the conversation can flow naturally over time. It's like having a thoughtful assistant who remembers previous topics and can refer back to them when needed, creating a more coherent and meaningful interaction.
-
-This memory management is crucial because it allows artificial intelligence systems to maintain context throughout extended conversations. Without such a mechanism, each new message would be treated in isolation, forcing the AI to start from scratch every time someone speaks. The Put function ensures that the system can recall what was discussed moments ago or even earlier in the conversation, enabling it to provide relevant responses that build upon previous exchanges. It's similar to how humans naturally remember the flow of a discussion, allowing for more natural and intelligent back-and-forth communication rather than disjointed, repetitive interactions that would quickly become frustrating.
-
-The function works quietly in the background, handling technical details so users don't have to think about them. While it tracks important information like which specific AI model is being used and how the text is processed, these complexities remain hidden from the person having the conversation. This thoughtful design means the technology supports the dialogue without getting in the way, creating an experience where the conversation feels seamless and the AI appears to genuinely understand and remember what's being discussed. The result is a more engaging and productive interaction that feels less like talking to a machine and more like communicating with an attentive partner who values the ongoing conversation.
+### Returns
+Returns `None`.
 
 ---
 
-### def UpdateLast(self,role,data):
+## def FreqPenalty(self,freqpenalty):
 
-The UpdateLast function serves as a subtle but important tool within the AI conversation system, working behind the scenes to keep interactions flowing naturally. Imagine you're having a chat with someone, and as the conversation progresses, you occasionally need to correct or refine your last statement. This function operates in a similar way, allowing the AI system to adjust the most recent piece of information in its memory without disrupting the ongoing dialogue. It quietly updates the system's recollection of the conversation by modifying specific elements of the latest exchange, ensuring that the AI's understanding remains accurate and current as the discussion evolves.
+### Non-technical
+This function adjusts how the AI handles repetitive language during conversations by setting a level of discouragement for repeated words or phrases. When you interact with the AI, it sometimes tends to reuse certain expressions too frequently, which can make responses feel unnatural or redundant. This feature lets you control that tendency by establishing how strongly the AI should avoid recycling previous content - higher settings encourage more creative word choices while lower settings permit more repetition. It's like giving the AI a gentle guidance to maintain fresh and varied responses without disrupting the natural flow of conversation.
 
-Within the framework of this AI assistant, conversations are stored as a series of exchanges where each message has a designated role, such as user input or assistant response. The UpdateLast function specifically targets the very last entry in this conversation history, giving the system the ability to refine or replace particular aspects of that final message. This capability proves valuable when the AI needs to correct itself, add additional context, or incorporate new information that relates directly to its most recent response. Rather than creating a whole new message entry, which would disrupt the natural flow of the conversation, this function makes precise adjustments to the existing record, maintaining the integrity of the dialogue while ensuring accuracy.
+### Technical
+*   `freqpenalty`: A numerical value (float) representing the strength of discouragement applied to repeated words or phrases in AI responses. Higher values increase the penalty for repetition, encouraging more diverse language patterns, while lower values allow for more repetition in generated content.
 
-This functionality supports the AI's ability to engage in more natural and fluid conversations by allowing it to treat its own responses as works in progress when necessary. Just as humans might clarify or expand upon their last statement in a conversation, the AI can use this mechanism to refine its contributions without starting over. It helps the system maintain context and continuity, which are essential for meaningful interactions. By enabling these subtle adjustments to the immediate conversational history, the function contributes to the overall impression that the AI is actively listening and thoughtfully responding, rather than simply generating isolated replies without regard for the ongoing dialogue. This attention to conversational detail ultimately helps create a more seamless and human-like interaction experience.
-
----
-
-### def Read(self):
-
-The Read function serves as a memory retrieval system for an AI assistant, allowing it to recall previous conversations and maintain context across interactions. Imagine having a conversation with someone who can remember everything you've discussed beforeâ€”that's essentially what this function enables for the AI. When activated, it checks for the existence of a memory file that stores past exchanges, much like how humans might review notes before continuing a discussion. If such a file exists, the function carefully examines its contents to rebuild the conversation history that the AI can reference during current interactions.
-
-This process begins by verifying whether a memory file is available at the designated storage location. When found, the function processes the file line by line, treating each entry as a separate memory unit from previous conversations. It attempts to interpret each line as structured information, and when it encounters any entries that don't conform to the expected format or contain errors, it gracefully skips over them while noting the issue. This careful approach ensures that minor problems in the memory storage don't prevent the entire recall process from completing successfully, maintaining the integrity of the available conversation history.
-
-For each valid memory entry, the function performs important verification and completion tasks. It ensures that essential details about each conversation segment are present and accurate, similar to how someone might verify the date and context of old journal entries. If certain technical details are missingâ€”such as which specific AI model was used during a past interactionâ€”the function intelligently fills these gaps using current system settings. It also calculates the processing footprint of each memory entry, which helps the system manage its cognitive resources effectively. Once all necessary checks and completions are performed, these verified memories are incorporated into the AI's active working memory.
-
-This memory recall capability is fundamental to creating meaningful, continuous interactions with users. Without it, every conversation would begin as if meeting for the first time, with no awareness of previous discussions or established context. By thoughtfully reconstructing past exchanges, the system enables the AI to engage in more natural, coherent conversations that build upon prior knowledge. The careful handling of potential errors and missing information ensures that the memory system remains reliable even as conversation histories grow longer and more complex over time, ultimately contributing to a more personalized and context-aware user experience.
+### Returns
+Returns `None`.
 
 ---
 
-### def Write(self):
+## def Temperature(self,temperture):
 
-The Write function serves as a memory preservation mechanism within the AI agent system. It handles the important task of saving conversation history to a permanent storage location so that the AI can recall previous interactions when needed. This function operates quietly in the background, ensuring that meaningful exchanges between users and the AI are not lost after each session ends. When activated, it checks whether there is any conversation data currently stored in temporary memory that needs to be preserved for future reference.
+### Non-technical
+This function adjusts how creatively the artificial intelligence responds during conversations by setting a control that influences the balance between predictable answers and imaginative exploration. When you increase this setting, the AI becomes more willing to take conversational risks and generate unexpected ideas, while lowering it makes responses more focused and reliable. It works like a tuning knob that helps shape the personality of the interaction, allowing you to customize whether the AI should stick closely to established patterns or feel comfortable venturing into novel territory based on what best serves the current discussion needs.
 
-The function implements a thoughtful approach to memory management by considering practical limitations. If the conversation history grows too extensive, it automatically focuses on retaining only the most recent exchanges, discarding older content to maintain efficiency. This selective retention works like how humans naturally remember recent conversations more clearly than those from long ago. The system intelligently keeps just enough context to maintain coherent dialogue without overwhelming storage capacity. Additionally, it filters out certain types of internal system messages that users don't need to see, ensuring only relevant conversation content gets saved.
+### Technical
+*   `temperature`: Represents the randomness factor for AI response generation; expected data type is float (typically between 0.0 and 1.0); higher values increase response creativity while lower values make responses more deterministic and focused.
 
-When preparing the memory for storage, the function carefully formats each conversation element into a structured format that can be easily retrieved later. It transforms the dialogue into a standardized representation that preserves who said what during the interaction. The saved memory file becomes a chronological record of the conversation, allowing the AI to pick up where it left off in subsequent interactions. This capability creates a more natural and continuous experience, as if the AI genuinely remembers previous discussions rather than starting fresh each time.
-
-The design reflects consideration for both performance and user experience. By managing memory size and content selectively, the system avoids unnecessary resource consumption while maintaining the essence of the conversation history. This balance ensures that the AI remains responsive and efficient without sacrificing the contextual understanding that makes interactions feel personal and relevant. The function ultimately supports the broader goal of creating AI interactions that feel thoughtful, consistent, and appropriately informed by past exchanges.
-
----
-
-### def GetTokenCount(self,data):
-
-The GetTokenCount function serves as an essential measurement tool within the AI interaction system, working quietly behind the scenes to determine how much textual content an AI model can process at any given time. Imagine it as a sophisticated language analyst that doesn't simply count whole words but understands how different AI systems break down human language into smaller meaningful units called tokens. These tokens might represent complete words, parts of words, or even individual characters depending on the specific model being used. The function examines any given piece of text and calculates precisely how many discrete units the AI would recognize when processing that content. This measurement is critically important because every AI model has a strict limit on how many tokens it can handle in a single interaction, much like how a container can only hold a certain volume of liquid.
-
-This function demonstrates remarkable adaptability by changing its counting approach based on which AI service is currently active. When working with OpenAI models, it accesses specialized encoding systems that understand the particular way models like GPT process language, whether that's through the cl100k_base system for standard models or the o200k_base system for newer variants. For Hugging Face models, it employs completely different tokenization techniques that match those systems' approaches to language processing. The function essentially speaks multiple "tokenization languages" fluently, switching between them seamlessly depending on which AI engine powers the current interaction. This flexibility ensures accurate counting regardless of whether the system is communicating with OpenAI, Google's Gemini, Cohere, or other AI services, providing consistent measurements across the entire platform.
-
-Beyond its basic counting role, this function plays a vital part in maintaining smooth and reliable AI conversations by preventing system overload. By precisely measuring how much textual content is being processed, it enables the system to determine when to carefully trim older parts of the conversation to make room for new input, all while preserving the most relevant context for meaningful dialogue. This intelligent management prevents the AI from becoming confused or returning errors due to exceeding its processing limits. The function operates with quiet efficiency in the background, ensuring that users can engage in natural, flowing conversations without ever needing to worry about the technical constraints happening behind the scenes. It's one of those unassuming but indispensable components that makes complex AI interactions feel seamless and intuitive to the end user.
+### Returns
+Returns `None`.
 
 ---
 
-### def MaintainTokenLimit(self):
+## def Timeout(self,timeout):
 
-The MaintainTokenLimit function serves as a thoughtful conversation manager that ensures interactions with artificial intelligence systems remain smooth and efficient. Imagine having a lengthy chat where both participants keep adding more and more to the discussion until it becomes overwhelming to process everything at once. This function prevents that exact scenario by carefully monitoring how much information is being carried forward in each conversation. It understands that AI systems have practical limits on how much they can consider at any given moment, similar to how humans can only hold so many thoughts in their working memory before becoming overloaded.
+### Non-technical
+This function lets you control how long the system will wait for a response from the artificial intelligence service before deciding it's taking too long and moving on, helping prevent the program from getting stuck when connections are slow or services aren't responding promptly, so you can balance between giving enough time for legitimate responses and avoiding indefinite waiting during technical difficulties.
 
-When conversations grow too extensive, this function gently trims the historical record while preserving the most relevant parts of the dialogue. It works by first calculating the total amount of conversational content, then systematically removing older exchanges when necessary. The approach is quite intelligent as it recognizes patterns in the conversation flow, preferring to remove complete exchanges between user and assistant together rather than breaking up meaningful interactions. If it encounters situations where multiple user messages appear consecutively without responses, it handles those appropriately by removing just one at a time. This thoughtful editing process continues until the conversation fits comfortably within the system's capacity limits, ensuring that the AI can focus on the most recent and pertinent parts of the discussion.
+### Technical
+* `timeout`: Represents the maximum number of seconds to wait for a response from the AI service before timing out. Expected to be an integer value. Increasing this value allows more time for slower connections or busy services, while decreasing it makes the system more responsive to connection issues but might cause premature timeouts with legitimate but slow responses.
 
-The function operates with consideration for maintaining the natural flow of conversation while respecting technical constraints. It doesn't simply chop off content arbitrarily but follows logical patterns that mirror how humans naturally remember recent events more clearly than distant ones. By returning a cleaned version of the conversation history that contains only essential role and content information, it prepares the dialogue for effective processing by the AI system. This behind-the-scenes management allows users to enjoy seamless interactions without worrying about technical limitations, as the system automatically handles the complexities of memory management while preserving the meaningful context needed for intelligent responses. The result is a conversation experience that feels natural and uninterrupted, even as the underlying technology carefully balances what to remember and what to let go.
-
----
-
-### def JumpTable(self,messages,engine,model,freqpenalty,temperature,timeout,seed=0,mt=2048):
-
-The JumpTable function serves as a central hub that connects different artificial intelligence services within a larger system designed to interact with various AI models. Imagine it as a sophisticated switchboard operator who knows exactly which line to connect based on the type of service requested. When the system needs to communicate with an AI provider, this function determines which specific service to contact by examining the engine parameter, which could be any of several popular AI platforms like OpenAI, Google's AI services, or Anthropic. It then gathers all the necessary information including the conversation history, model specifications, and response parameters to properly format the request for that particular service.
-
-This function operates behind the scenes to ensure seamless communication between the application and multiple AI providers without requiring the user to understand the technical differences between them. It handles the complex task of authenticating with each service by retrieving the appropriate security tokens from a secure storage location. The function carefully routes each request to the correct destination while maintaining consistent formatting and parameter handling across all supported platforms. This allows the system to present a unified interface to the user regardless of which underlying AI technology is being utilized at any given moment.
-
-When an error occurs during the communication process, the JumpTable function provides meaningful feedback that helps identify whether the issue stems from connectivity problems, authentication failures, or service-specific limitations. It incorporates safety measures to prevent the entire system from failing when a single service encounters difficulties, instead allowing for graceful degradation and alternative routing options. This reliability feature ensures that the application can continue functioning even when some AI services experience temporary outages or restrictions.
-
-The design of this function reflects a thoughtful approach to building flexible AI applications that aren't tied to any single provider. By creating this intermediary layer that can adapt to different service requirements, the system gains the ability to compare responses from various models, switch providers based on availability or cost considerations, and gradually incorporate new AI technologies as they emerge. This future-proofing aspect means the application can evolve alongside the rapidly changing landscape of artificial intelligence services without requiring major rewrites or disrupting the user experience. The JumpTable function essentially acts as the connective tissue that allows diverse AI capabilities to work together as a cohesive whole.
+### Returns
+Returns `None`.
 
 ---
 
-### def Response(self,input):
+## def SetStorage(self,user=None,userhome=None):
 
-The Response function serves as the central nervous system for conversations between users and artificial intelligence models. When someone provides input to the system, this function springs into action to generate a thoughtful reply by coordinating multiple complex processes behind the scenes. It begins by checking whether the conversation memory needs to be cleared, ensuring a fresh start when required, and then loads any predefined personality traits that give the AI its distinctive character. If the system isn't operating in isolation mode, it carefully reviews previous interactions to maintain context and continuity in the conversation, making the exchange feel natural and coherent rather than disjointed.
+### Non-technical
+This function determines where to keep your conversation history and timing information when interacting with the AI system. It intelligently selects a storage location based on whether you're logged in as a specific user or using the system anonymously, ensuring your data is kept in the appropriate place whether you're using the system through a personal account or as a general user. The system automatically creates the necessary folders to store this information securely, adapting to different computing environments while maintaining your interaction history across sessions.
 
-As the function processes the user's message, it thoughtfully manages the conversation's memory by adding the new input while keeping track of how much information the AI can realistically handle at once. It carefully monitors the length of the conversation in terms that the AI understands, called tokens, and trims older exchanges when necessary to stay within practical limits. This thoughtful curation ensures the AI remains focused on the most relevant parts of the discussion without becoming overwhelmed by too much information. The function then reaches out to the appropriate AI service, acting as a skilled diplomat that knows exactly which provider to contact based on the system's current configuration.
+### Technical
+* `user`: Represents the username for whom storage should be configured; expected to be a string. When provided, it directs the system to store memory and timing files in a user-specific location rather than a default shared location.
+* `userhome`: Specifies a custom home directory path where storage should be placed; expected to be a string. When provided, it completely overrides the standard storage location logic, directing all files to be stored within this specified directory instead of the default locations.
 
-When communicating with the AI service, the function demonstrates remarkable patience and resilience, automatically retrying requests if initial attempts fail due to temporary issues. It carefully examines the AI's response to ensure it meets quality standards, rejecting outputs that seem suspiciously large or inappropriate. Throughout this process, it maintains detailed timing records to help developers understand performance characteristics. Once a suitable response is received, the function thoughtfully incorporates it into the conversation history, preserving the flow of dialogue for future interactions while also providing the immediate reply to the user. This entire orchestration happens seamlessly, creating the illusion of a natural, flowing conversation while managing numerous technical complexities invisible to the end user.
-
----
-
-### def GetOpenAI(self,apikey,messages,model,freqpenalty,temperature,timeout):
-
-This function serves as a bridge between the AI system and OpenAI's powerful language models allowing the software to request intelligent responses for user conversations. Imagine it as a translator and messenger that takes the conversation history and settings from the main program formats them correctly and sends them off to OpenAI's servers waiting patiently for a thoughtful reply to come back. It handles all the technical details of connecting to OpenAI's service so that the rest of the program can simply ask for an AI response without worrying about how the connection actually works behind the scenes.
-
-When you use this function it carefully prepares everything needed for a successful conversation with OpenAI's models. It takes your security key which acts like a special pass to access the service the current conversation history that includes what both you and the AI have said so far and various settings that shape how the AI should behave. These settings include how creative the AI should be in its responses represented by the temperature parameter and how much it should avoid repeating itself controlled by the frequency penalty. The function also sets a reasonable waiting period so it doesn't get stuck forever if there's a temporary problem with the connection.
-
-Once everything is prepared the function sends the request to OpenAI and waits for the response. If there's any trouble connecting it tries again with slightly different settings to make sure it can get through. When the response finally arrives the function checks whether the AI completed its thought properly or if something went wrong during the process. It then carefully extracts just the meaningful part of the response the actual words the AI wants to say to the user strips away any extra spaces and delivers this clean response back to the main program. This ensures that the conversation flows naturally without technical hiccups interrupting the experience.
-
-What makes this function particularly valuable is how it adapts to different versions of OpenAI's models. For newer experimental models like certain GPT 5 variants it adjusts its approach to match how those specific models want to receive instructions. This flexibility means the same function can work across multiple generations of AI technology without needing constant rewriting. By handling all these details quietly and reliably this function allows the broader AI system to maintain coherent conversations with users drawing on OpenAI's capabilities while presenting a seamless experience that feels natural and responsive.
+### Returns
+Returns `None`.
 
 ---
 
-### def GetMistral(self,apikey,messages,model,freqpenalty,temperature,timeout):
+## def Reset(self):
 
-The GetMistral function serves as a bridge between an application and Mistral's artificial intelligence services allowing programs to request intelligent responses to user inputs. This function acts like a messenger that carries conversation history and specific instructions to Mistral's servers and then brings back thoughtful replies. It handles all the technical details of connecting to Mistral's system so that developers can focus on creating meaningful interactions without worrying about the underlying communication protocols.
+### Non-technical
+This function gives you a completely fresh start with the AI assistant by clearing away all previous conversations and memories, as if you were meeting for the first time, so the assistant won't remember anything you've discussed before and will respond without any prior context or history influencing its answers.
 
-When someone uses this function they provide several important pieces of information including a secure access key that verifies their identity a collection of previous messages that form the conversation context the specific Mistral model they want to use and settings that influence how the AI thinks. The frequency penalty setting helps prevent the AI from repeating itself too much while the temperature parameter adjusts how creatively or conservatively the AI responds. The timeout value ensures the system doesn't wait indefinitely if there are connection issues making the application more reliable and user friendly.
+### Technical
+* No arguments required.
 
-This function works by establishing a secure connection to Mistral's service sending the complete request with all necessary parameters and patiently waiting for the AI to formulate its response. Once the response arrives it checks whether the AI completed its task properly or encountered any issues. If everything went smoothly it extracts the actual text response cleans it up by removing extra spaces and returns both the clean response and the complete technical details of the interaction. This careful handling ensures that applications can consistently get high quality responses while automatically managing potential problems behind the scenes.
-
-Within the larger system this function is part of a sophisticated framework that supports multiple AI providers allowing applications to switch between different artificial intelligence services seamlessly. It fits into a comprehensive memory management system that remembers conversation history maintains appropriate context and ensures responses stay within practical limits. By providing this standardized interface to Mistral's capabilities the function helps create more natural engaging and intelligent conversations between users and applications while handling all the complex technical work invisibly in the background.
-
----
-
-### def GetxAI(self,apikey,messages,model,freqpenalty,temperature,timeout):
-
-The GetxAI function serves as a communication bridge between an application and the xAI platform which powers advanced artificial intelligence models. This function enables software systems to send conversational data to xAI's servers and receive thoughtful responses that can power chatbots virtual assistants or other interactive AI applications. At its core the function handles the technical details of connecting to xAI's service so that developers can focus on building user experiences rather than managing complex network interactions. It works behind the scenes to ensure smooth conversations between humans and AI systems by properly formatting requests and interpreting responses.
-
-When using this function developers provide several important parameters that shape how the AI will respond. The API key acts like a secure password granting access to the service while the messages parameter contains the entire conversation history that helps the AI understand context. The model specification tells the system which version of the AI to use each with different capabilities and specialties. The frequency penalty setting helps prevent repetitive responses making conversations feel more natural while the temperature parameter controls how creatively or conservatively the AI will respond. The timeout value ensures the application doesn't wait indefinitely if there are network issues maintaining a responsive user experience.
-
-The function carefully manages the connection process handling potential issues that might arise during communication with the AI service. It first attempts to send all parameters including the frequency settings but if the service rejects this configuration it automatically retries without the frequency penalty while keeping other settings intact. This thoughtful error handling ensures that conversations can continue even when specific parameter combinations aren't supported. After receiving a response the function checks whether the AI completed its response properly or encountered issues allowing the system to recognize when something might not have gone as expected.
-
-Within the larger application this function plays a crucial role in maintaining coherent and contextually appropriate conversations. It works alongside other components that manage memory track conversation history and coordinate between different AI services. By standardizing how requests are sent to xAI the function allows the overall system to seamlessly switch between various AI providers without requiring significant changes to the application logic. This flexibility means developers can choose the best AI service for their needs while maintaining consistent behavior across their application. The function ultimately helps create more natural engaging interactions between users and artificial intelligence systems by handling the complex technical details invisibly.
+### Returns
+Returns `None`.
 
 ---
 
-### def GetGoogleAI(self, apikey, messages, model, freqpenalty, temperature, timeout, UseOpenAI=False):
+## def Get(self):
 
-The GetGoogleAI function serves as a bridge between an application and Google's artificial intelligence models allowing users to interact with these advanced systems through a straightforward interface. This function handles all the technical details required to communicate with Google's AI services so that developers can focus on building their applications rather than wrestling with complex API requirements. It accepts several parameters that shape how the AI responds including the conversation history the specific model to use and settings that influence the creativity and consistency of the responses. The function is designed to be flexible accommodating different ways of connecting to Google's AI infrastructure depending on the user's preferences and needs.
+### Non-technical
+This feature helps the system recall past conversations by gathering just the essential parts of what was said and who said it, creating a clean record of the dialogue history that can be easily understood and used for continuing the conversation, while leaving out behind-the-scenes technical details that wouldn't be helpful for the actual chat experience.
 
-One notable feature of this function is its ability to operate in two distinct modes based on the UseOpenAI parameter. When this option is enabled the function communicates with Google's AI services using a protocol that mimics how applications typically talk to OpenAI's systems. This approach provides compatibility for developers already familiar with OpenAI's interface making it easier to switch between different AI providers. When operating in this mode the function carefully packages the conversation history and response parameters into a format Google can understand through their OpenAI compatible endpoint ensuring smooth communication without requiring significant changes to existing code.
+### Technical
+No arguments required.
 
-When not using the OpenAI compatibility mode the function connects directly to Google's native AI systems using their specialized software tools. In this configuration it transforms the conversation history into a structure specifically designed for Google's models paying special attention to how different types of messages are organized. The function also configures safety settings to ensure the AI can respond appropriately to various types of requests while maintaining control over response characteristics like creativity level and repetition tendencies. Throughout this process the function monitors for potential issues such as connection problems or unexpected response formats providing reliable error handling to keep applications running smoothly.
-
-The function concludes its work by carefully examining the AI's response to determine why it stopped generating text whether it completed naturally or encountered an issue. It then extracts the actual response content making it ready for the application to use while also preserving the complete technical details for those who need deeper insights. This thoughtful design ensures that applications can consistently receive and utilize AI generated content regardless of which Google model they're using or how they've chosen to connect to the service. The result is a seamless experience where the complexities of AI communication are hidden behind a simple reliable interface that just works.
-
----
-
-### def GetOpenRouter(self,apikey,messages,model,freqpenalty,temperature,timeout):
-
-The GetOpenRouter function serves as a bridge between an AI application and the OpenRouter service which provides access to multiple artificial intelligence models through a single interface. This function allows developers to interact with various large language models without needing to manage separate connections for each provider. When called it establishes a secure connection to OpenRouter using an authentication key and transmits the conversation history along with specific instructions about how the AI should formulate its response. The function handles all the technical details of communicating with the remote service so that application developers can focus on building their user experiences rather than managing API integrations.
-
-This function accepts several important parameters that shape how the artificial intelligence will respond to user input. The messages parameter contains the complete conversation history ensuring the AI understands the context of the current request. The model parameter specifies exactly which AI system should process the request from among the many available through OpenRouter. Additional settings like frequency penalty and temperature give developers control over the AI's behavior with frequency penalty influencing how often the AI repeats itself and temperature adjusting how creative or predictable the responses will be. The timeout parameter ensures the application doesn't wait indefinitely if there are network issues or service delays.
-
-Once the request is sent to OpenRouter the function carefully processes the response to extract the essential information the application needs. It checks whether the AI completed its response normally or encountered some issue during generation. If everything went smoothly it cleans up the response text by removing any unnecessary whitespace and prepares it for immediate use in the application. The function returns both the clean response text and the complete technical details of the interaction allowing developers to access additional information if needed. This thoughtful design ensures applications can reliably incorporate AI capabilities while maintaining flexibility to adapt to different models and response characteristics through the OpenRouter platform.
+### Returns
+Returns a list of dictionaries, where each dictionary contains exactly two string-valued keys: 'role' (indicating participant type) and 'content' (holding the message text).
 
 ---
 
-### def GetAnthropic(self,apikey,messages,model,freqpenalty,temperature,timeout):
+## def Put(self,role,data):
 
-The GetAnthropic function serves as a communication bridge between an AI application and Anthropic's advanced language models. This function allows the system to send conversational data to Anthropic's servers and receive thoughtful responses that can power chatbots, virtual assistants, or other AI-driven applications. When activated, it takes several important parameters that shape how the AI will respond including the conversation history, the specific model to use, and various settings that influence the creativity and focus of the generated text. The function handles the technical details of connecting to Anthropic's service so that developers can focus on building their applications without worrying about the underlying networking complexities.
+### Non-technical
+This function helps the AI remember conversations by storing each message along with who said it and important details about how the message was processed. When you talk to the AI or it responds to you, this function tucks away those exchanges in a special memory storage that keeps track of not just what was said, but also which AI system handled it and how much processing power was needed. This memory system allows the AI to recall previous parts of your conversation when needed, making interactions feel more natural and continuous rather than starting from scratch each time you speak.
 
-This function carefully prepares the conversation for Anthropic's system by separating the initial instructions from the ongoing dialogue. It identifies the system message which contains important guidelines for the AI's behavior and then structures the rest of the conversation appropriately. The function includes a thoughtful check for situations where only a single message exists ensuring the system can handle various conversation states gracefully. It then establishes a secure connection to Anthropic's service using the provided API key and sends the conversation along with specific parameters that control the response length and style. The function sets a reasonable token limit to prevent excessively long responses while allowing enough space for meaningful dialogue.
+### Technical
+*   `role`: A string representing who is speaking in the conversation, such as the user or the AI assistant; this determines how the message will be categorized in memory and affects which parts of the conversation history are preserved
+*   `data`: A string containing the actual message content being stored; this directly impacts the memory size and token count calculations that determine how much conversation history can be retained
 
-During the interaction with Anthropic's service the function patiently waits for a response within the specified time limit. Once the response arrives it examines how the AI concluded its thinking process checking whether it stopped naturally or encountered an issue. This careful evaluation helps maintain conversation quality by identifying when responses might be incomplete or problematic. The function then extracts the clean text response removing any extra spaces while preserving the core content. Finally it returns both the readable response text and the complete technical response object allowing the main application to use the information as needed whether for immediate display to users or for further processing within the system. This seamless integration enables applications to leverage Anthropic's sophisticated language capabilities without exposing users to the technical machinery working behind the scenes.
-
----
-
-### def GetHuggingFace(self,apikey,messages,model,freqpenalty,temperature,timeout):
-
-This function serves as a bridge between an application and Hugging Face's artificial intelligence services allowing users to access powerful language models through a simple interface. When activated it establishes a secure connection to Hugging Face's platform using a personal access key that verifies the user's identity and permissions. The function then prepares to send a conversation history along with specific instructions about how the AI should behave during its response generation. It handles all the technical details of communicating with Hugging Face's servers so that developers can focus on building their applications rather than managing complex network interactions.
-
-The function accepts several important parameters that shape how the AI will respond to user queries. These include the specific language model to be used which determines the AI's capabilities and knowledge base the conversation history that provides context for the current request and behavioral settings that influence the creativity and consistency of the response. The frequency penalty parameter helps prevent repetitive wording while the temperature setting controls how predictable or imaginative the AI's answers will be. A timeout value ensures the application doesn't wait indefinitely if there are network issues or server delays. These settings work together to create a tailored experience that can range from strictly factual responses to more creative and exploratory conversations depending on the application's needs.
-
-Once the request is processed the function carefully examines the AI's response to determine if it completed successfully or encountered any issues. It extracts the main content of the AI's reply while discarding technical metadata making it ready for immediate use in the application. The function also preserves the complete response information for those who might need additional details about how the AI arrived at its answer. This dual approach provides both simplicity for basic usage and flexibility for more advanced implementations. By handling error checking and response formatting internally the function ensures that applications can reliably incorporate Hugging Face's AI capabilities without needing to manage the complexities of direct API communication. This makes it an essential component for developers looking to integrate sophisticated language understanding and generation features into their software.
+### Returns
+Returns `None`.
 
 ---
 
-### def GetTogetherAI(self,apikey,messages,model,freqpenalty,temperature,timeout):
+## def UpdateLast(self,role,data):
 
-The GetTogetherAI function serves as a bridge between your application and the Together AI service, allowing your program to request intelligent responses from advanced language models. This function takes several important parameters that shape how the AI will respond to your queries, including your security key for accessing the service, the conversation history that provides context, the specific AI model you want to use, and settings that influence the creativity and focus of the responses. When you call this function, it establishes a secure connection to the Together AI platform, sends your request with all the necessary instructions, and waits for the AI to generate a thoughtful reply.
+### Non-technical
+This function allows the system to modify the most recent entry in the conversation memory, ensuring that the latest interaction can be adjusted or corrected as needed. When the AI processes a conversation, it maintains a running record of all exchanges, and this feature provides the ability to update specific details of the newest message without affecting the rest of the conversation history. It helps maintain accuracy in the dialogue flow by letting the system refine or replace information in the latest response before proceeding, which is particularly useful when fine-tuning responses or incorporating additional context that emerged after the initial message was recorded.
 
-This function plays a vital role in a larger system designed to work with multiple artificial intelligence services through a consistent interface. Rather than requiring you to learn different methods for each AI provider, this approach lets you interact with various services using similar patterns and parameters. The function handles all the technical details of communicating with Together AI's servers, translating your simple request into the proper format, and bringing back the AI's response in a way your application can easily use. It's like having a dedicated translator who understands both your language and the AI service's language, making the interaction seamless and straightforward.
+### Technical
+* `role`: A string representing the specific field within the most recent memory entry to be modified (e.g., "content" or "result"). This determines which aspect of the latest interaction will be updated with new information.
+* `data`: The new value to assign to the specified role field, typically a string containing updated message content or metadata. This replaces the existing value in the designated field of the most recent memory entry.
 
-The parameters you provide to this function give you meaningful control over the quality and character of the AI's responses without requiring deep technical knowledge. The frequency penalty setting helps prevent the AI from repeating itself too much, while the temperature parameter lets you adjust how creative or conservative the responses should be. The timeout value ensures your application doesn't wait indefinitely if there are connection issues, providing a smooth user experience even when technical difficulties arise. After receiving the AI's response, the function carefully checks whether the response was generated properly and returns both the actual content and additional information about the response generation process.
-
-This thoughtful design allows developers to incorporate powerful AI capabilities into their applications while maintaining flexibility and reliability. By handling error checking and response validation internally, the function shields you from many of the complexities involved in working with remote AI services. Whether you're building a chatbot, content generator, or research assistant, this function provides a dependable way to leverage Together AI's capabilities within your project, adapting to your specific needs through its configurable parameters while managing the underlying communication details automatically.
-
----
-
-### def GetCohere(self,apikey,messages,model,freqpenalty,temperature,timeout):
-
-The GetCohere function serves as a bridge between an application and Cohere's artificial intelligence services allowing conversations to flow naturally between users and the AI system. This component works behind the scenes to ensure that when someone asks a question or shares information with the AI it can generate thoughtful responses by connecting to Cohere's powerful language models. It handles all the technical details of establishing a secure connection using a special access key while managing the conversation history so the AI understands the context of what's being discussed. The function carefully prepares each request with appropriate settings that influence how the AI thinks and responds making sure the interaction feels natural and helpful.
-
-One of the thoughtful features of this function is how it adapts to different content safety requirements without interrupting the user experience. It initially attempts to communicate with the AI using the most open settings possible allowing for the broadest range of responses. However if the system detects that certain content might need additional review it automatically switches to a more cautious approach without the user needing to do anything. This intelligent fallback mechanism ensures conversations can continue smoothly even when discussing topics that require careful handling. The function essentially has a backup plan ready to go if the first attempt encounters any restrictions maintaining the flow of conversation while respecting safety guidelines.
-
-The function also pays close attention to how the AI shapes its responses by adjusting subtle controls that affect creativity and consistency. It manages how freely the AI can explore ideas versus sticking closely to established patterns ensuring responses remain both interesting and reliable. Time limits are carefully monitored so users don't wait too long for answers while the system tracks why responses end whether they conclude naturally or require additional guidance. Every aspect of the interaction is handled with care making sure the AI's replies are properly formatted and ready to become part of the ongoing conversation. This behind-the-scenes work creates the seamless experience users expect when chatting with an intelligent system.
-
-What makes this approach particularly user-friendly is how it handles potential obstacles without making the user aware of technical difficulties. Instead of showing error messages or requiring manual adjustments the function automatically tries alternative methods to get a proper response. This creates a more natural conversation flow where the technology supports the interaction rather than getting in the way. The result is a system that feels responsive and adaptable capable of maintaining meaningful dialogue across various topics while operating within appropriate boundaries. This thoughtful design ensures that conversations remain productive and engaging without users needing to understand the complex processes happening beneath the surface.
+### Returns
+Returns `None`.
 
 ---
 
-### def GetOllama(self,apikey,messages,model,freqpenalty,temperature,timeout,seed=0,mt=2048):
+## def Read(self):
 
-The GetOllama function serves as a communication channel between the main application and the Ollama artificial intelligence system. This function acts as a translator that converts the application's requests into a format the Ollama system can understand while also preparing the necessary settings that shape how the AI will respond. It takes several important parameters including the conversation history, the specific AI model to engage, and various behavioral settings that influence the quality and character of the responses. These parameters work together to create an environment where the AI can provide helpful and contextually appropriate answers to user queries.
+### Non-technical
+This function loads previous conversations from storage so the AI assistant can remember past interactions when continuing a discussion. It carefully checks each saved message to ensure compatibility with the current settings, automatically filling in any missing technical details about how the messages were originally processed. The function skips any corrupted or unreadable entries while preserving the meaningful parts of the conversation history, allowing the assistant to pick up where it left off without being confused by incomplete or incompatible data.
 
-When this function is called it first organizes all the settings that will guide the AI's behavior during the interaction. It creates a structured package of instructions that tell the AI how creatively it should respond, how much it should avoid repetitive patterns, and other subtle aspects of its personality. The function also establishes a reasonable time limit for the AI to formulate its response, ensuring the application remains responsive even if there are temporary connection issues. These preparations happen seamlessly behind the scenes, creating the optimal conditions for a productive conversation with the AI model without requiring the user to understand the technical details.
+### Technical
+* No arguments required.
 
-The function then establishes a connection to the Ollama system which runs AI models directly on the user's computer rather than relying on remote servers. It sends the complete conversation history along with the carefully prepared settings to the selected AI model, specifying that it wants a complete response rather than a series of partial updates. Once the AI model processes the request and generates its reply, the function carefully extracts just the meaningful content from the technical response structure, removing any unnecessary formatting or metadata. This ensures that what gets returned to the main application is clean, readable text that can be immediately presented to the user.
-
-Finally the function provides both the polished response from the AI and the complete technical response object back to the main application. This dual return approach gives the application flexibility to use the plain text response directly in user interfaces while also having access to additional information about the response generation process if needed for advanced features. The entire mechanism is designed to be reliable and user friendly, handling the complex technical details of AI communication so that the rest of the application can focus on delivering a smooth and natural conversational experience. Through this function the application can leverage powerful local AI capabilities while maintaining a simple and consistent interface for developers to work with.
-
----
-
-### def GetPerplexity(self,apikey,messages,model,freqpenalty,temperature,timeout):
-
-The GetPerplexity function serves as a communication bridge between an AI system and the Perplexity artificial intelligence service. It allows the system to send conversation history and request responses from Perplexity's advanced language models. When activated, the function gathers essential information including the user's conversation history, the specific AI model to use, how creatively the model should respond, and how long to wait for a reply before giving up. This information gets carefully packaged into a format that Perplexity's servers can understand and process.
-
-During operation, the function securely transmits this packaged information to Perplexity's API using the user's private access key. It establishes a direct line of communication with Perplexity's servers, sending the conversation history along with instructions about the desired response style. The function patiently waits for Perplexity to generate a thoughtful reply, but won't wait indefinitely thanks to the built-in timeout feature that prevents the system from getting stuck waiting for a response that might never come.
-
-Once Perplexity processes the request and sends back a response, the function carefully examines the quality of the reply. It checks whether the response completed properly or if something went wrong during generation. If the response contains helpful reference links to support its information, the function thoughtfully incorporates these citations at the end of the reply. This attention to detail ensures users receive not just answers but also the sources behind them, making the information more trustworthy and useful. The function then delivers this complete response back to the main system, ready to continue the conversation with the user.
+### Returns
+Returns `None`.
 
 ---
 
-### def GetPersona(basename,channel=None,nsfw=False):
+## def Write(self):
 
-The GetPersona function serves as a flexible system for retrieving personality configurations within an AI framework. It works by searching for specific text files that define how an artificial intelligence should behave or respond in different contexts. The function takes a base name that identifies the general personality type along with optional parameters that refine which specific version should be used. This approach allows the same core personality to adapt its behavior based on where it's being used and what content restrictions apply.
+### Non-technical
+This function saves the conversation history between you and the AI assistant to a file on your device, making sure to keep only the most recent exchanges when there's a limit on how much history can be stored. It carefully excludes internal system messages that help the AI operate but aren't part of your actual conversation, ensuring the saved record contains only the meaningful dialogue between you and the assistant. By managing the size of this history, it helps maintain smooth performance while preserving the context needed for the AI to provide relevant and coherent responses during your interactions.
 
-When someone calls this function, it systematically checks multiple possible locations for personality files in a particular order of priority. If a specific communication channel is specified, it first looks for a specialized version tailored to that channel with content appropriate for unrestricted environments. If that's not available but the channel is still specified, it checks for a safer version of the same channel-specific personality. When no channel is specified, it moves to checking global personality files that apply across all contexts, again starting with the unrestricted version before falling back to the safer alternative. This layered search process ensures the system can provide the most contextually appropriate personality without causing errors if certain configurations are missing.
+### Technical
+*   `engine`: The AI service provider to use (string), determines which platform handles the conversation processing.
+*   `model`: The specific AI model within the service (string), affects response quality and capabilities.
+*   `maxtokens`: Maximum token count allowed per response (integer), controls response length and complexity.
+*   `encoding`: Tokenization method (string, optional), used for accurate token counting with certain AI services.
+*   `persona`: Character or role for the AI (string, optional), shapes the assistant's communication style.
+*   `user`: Identifier for personalized settings (string, optional), enables user-specific memory storage.
+*   `userhome`: Custom directory path (string, optional), specifies where to store conversation history.
+*   `maxmem`: Maximum conversation items to retain (integer), limits how much history is saved.
+*   `freqpenalty`: Repetition discouragement level (float), reduces redundant responses.
+*   `temperature`: Creativity parameter (float), influences response randomness and originality.
+*   `seed`: Consistency value (integer), ensures reproducible responses with identical inputs.
+*   `timeout`: Maximum wait time for responses (integer), prevents indefinite hanging on requests.
+*   `reset`: Memory clearing flag (boolean), determines if previous history should be discarded.
+*   `save`: Persistence setting (boolean), controls whether conversation history is stored between sessions.
+*   `timing`: Performance tracking flag (boolean), enables recording of response time metrics.
+*   `isolation`: Memory isolation setting (boolean), operates without accessing previous conversation context.
+*   `retry`: Failed request attempts (integer), specifies how many times to retry after errors.
+*   `retrytimeout`: Retry interval (integer), sets waiting period between retry attempts.
+*   `maxrespsize`: Response size limit (integer), rejects unusually large responses that may indicate errors.
+*   `maxrespretry`: Size rejection retries (integer), determines retry attempts for oversized responses.
+*   `maxrespretrytimeout`: Size retry interval (integer), sets waiting period between size-related retries.
+*   `UseOpenAI`: Library preference (boolean), indicates whether to use OpenAI's official libraries when available.
 
-The function handles the retrieved personality text by preparing it for proper integration into the AI system. It processes line breaks and quotation marks to ensure the personality instructions are correctly formatted when loaded into memory. This careful text handling prevents formatting issues that could disrupt how the AI interprets its behavioral guidelines. The system's design reflects thoughtful consideration of real-world usage scenarios where different environments might require different levels of content appropriateness while maintaining consistent core personality traits.
+### Returns
+Returns `None`. The function performs file operations to save conversation history but does not return any value to the caller.
 
-This approach provides significant flexibility for developers and system administrators managing AI interactions. They can create specialized personalities for different platforms or user groups while maintaining a consistent foundation. The separation between general and channel-specific configurations means updates to core personality traits can propagate appropriately without requiring redundant changes across multiple files. By gracefully handling missing configurations and prioritizing the most relevant version available, the function contributes to a robust system that adapts to various operational requirements without failing unexpectedly.
+---
+
+## def GetTokenCount(self,data):
+
+### Non-technical
+This function determines how much text content would count as when processed by different AI systems. It adapts its counting method based on which specific AI technology is being used, as different systems break down text into smaller units in unique ways. For some AI services, it uses precise counting tools provided by those services, while for others it applies a general estimation method. The result helps ensure that text stays within appropriate length limits required by various AI platforms, which is important for both functionality and cost management since many AI services charge based on these units of text.
+
+### Technical
+*   `data`: Represents the text content to be analyzed, expected as a string. This input directly determines the token count result, with longer text generally producing higher values. The function processes this text differently depending on the AI engine in use.
+
+### Returns
+Returns an integer representing the estimated or exact number of tokens in the provided text. The value is calculated using engine-specific methods when available, or through a general estimation formula for unsupported engines.
+
+---
+
+## def MaintainTokenLimit(self):
+
+### Non-technical
+This function helps keep conversations with the AI within a reasonable length by automatically trimming older parts of the discussion when it gets too long. It carefully removes earlier exchanges between you and the assistant while trying to preserve the most recent and relevant parts of your conversation, ensuring that the AI can still understand the context without being overwhelmed by too much information at once. The system intelligently decides which parts to keep and which to remove based on conversation patterns, maintaining a smooth and responsive interaction experience.
+
+### Technical
+* No arguments required.
+
+### Returns
+Returns a tuple containing a list of message objects (each with 'role' and 'content' fields) that fit within the token limit and an integer representing the current token count. If unable to reduce tokens below the limit, returns a tuple with `None` as the first element and the current token count as the second element.
+
+---
+
+## def JumpTable(self,messages,engine,model,freqpenalty,temperature,timeout,seed=0,mt=2048):
+
+### Non-technical
+This function serves as an intelligent switchboard that automatically connects your conversation to the right artificial intelligence service based on your preferences, ensuring your questions and previous messages reach the appropriate system whether you're using OpenAI, Google's AI, Anthropic, or any of the other supported platforms, handling all the behind-the-scenes communication so you receive a thoughtful response without needing to understand the complex technical processes happening between different AI services.
+
+### Technical
+* `messages`: A list of conversation exchanges expected to be dictionaries with role and content, provides the context and history for the AI to generate an appropriate response
+* `engine`: A string specifying which AI service provider to use such as "openai" or "anthropic", determines which API endpoint will process the request
+* `model`: A string identifying the specific AI model within the chosen service, affects the quality, speed, and capabilities of the generated response
+* `freqpenalty`: A floating-point number between 0 and 2 that controls repetition in responses, higher values make the AI avoid repeating phrases more aggressively
+* `temperature`: A floating-point number between 0 and 1 that controls response creativity, lower values produce more predictable and focused outputs while higher values increase randomness
+* `timeout`: An integer representing maximum seconds to wait for a response before aborting, measured in seconds and affects how long the system will attempt to get a reply
+* `seed`: An optional integer that makes responses reproducible when set to a specific value, defaults to 0 which means responses may vary even with identical inputs
+* `mt`: An optional integer specifying maximum tokens for the response generation, defaults to 2048 which limits how much text the AI can produce in a single response
+
+### Returns
+Returns `None`. The function modifies the object's internal state by setting `self.response` and `self.completion` attributes rather than returning values directly.
+
+---
+
+## def Response(self,input):
+
+### Non-technical
+This function serves as a thoughtful conversation partner that helps you interact with various artificial intelligence systems in a natural, flowing way. It carefully remembers previous exchanges to provide context-aware responses while automatically managing conversation length to stay within practical limits. When you share your thoughts, it thoughtfully prepares your message for the AI, patiently retries if connections are momentarily unavailable, and thoughtfully decides whether to preserve the conversation for future reference. Throughout this process, it maintains a balance between remembering enough context to be helpful while avoiding overwhelming the system, ultimately delivering the AI's response back to you in a clear, usable format.
+
+### Technical
+*   `input`: A string representing the user's message to be processed; this text gets incorporated into the conversation history and sent to the selected AI service to generate a meaningful reply.
+
+### Returns
+Returns a string containing the AI-generated response to the user's input, or returns `None` if the system encounters communication errors, exceeds token limits, or fails to obtain a valid response after exhausting all retry attempts.
+
+---
+
+## def GetOpenAI(self,apikey,messages,model,freqpenalty,temperature,timeout):
+
+### Non-technical
+This function acts as a bridge between your application and an artificial intelligence service, allowing you to have meaningful conversations by sending your questions and previous discussion history to receive thoughtful responses. It carefully manages how the AI thinks about your request, controlling factors like creativity and repetition to ensure the answers feel natural and helpful while handling all the technical complexities behind the scenes so you can focus on the conversation itself.
+
+### Technical
+* `apikey`: A string containing the authentication key required to access the AI service, which verifies your identity and permissions with the provider.
+* `messages`: A list of conversation history items where each contains a role (such as user or assistant) and corresponding content, providing the context needed for the AI to understand and respond appropriately.
+* `model`: A string specifying which version of the AI technology to use, determining the capabilities, knowledge base, and performance characteristics of the responses.
+* `freqpenalty`: A floating-point number between -2.0 and 2.0 that influences how often the AI repeats itself, with higher values encouraging more varied vocabulary and sentence structures.
+* `temperature`: A floating-point number between 0.0 and 2.0 that controls the randomness of responses, where lower values produce more predictable, focused answers and higher values generate more creative, diverse outputs.
+* `timeout`: An integer representing the maximum number of seconds to wait for the AI service to respond before terminating the request to prevent indefinite waiting.
+
+### Returns
+Returns a tuple containing two elements: a string with the AI's response text (with leading and trailing whitespace removed), and an object containing the complete response data from the AI service including metadata about the request processing and response details.
+
+---
+
+## def GetMistral(self,apikey,messages,model,freqpenalty,temperature,timeout):
+
+### Non-technical
+This function connects to Mistral's artificial intelligence service to generate thoughtful responses to your questions or prompts, handling all the behind-the-scenes communication so you receive a clean, well-formatted answer that considers your specific request along with adjustable settings that influence how creatively or precisely the AI responds, making it feel like you're having a natural conversation with an intelligent assistant who understands context and nuance.
+
+### Technical
+* `apikey`: A string containing the authentication key required to access Mistral's service, which must be valid for the request to be processed successfully.
+* `messages`: A list of structured conversation elements where each item specifies a role (such as user or assistant) and corresponding content, forming the complete context the AI uses to generate its response.
+* `model`: A string identifying which specific Mistral AI model to employ for generating the response, with different models offering varying capabilities and performance characteristics.
+* `freqpenalty`: A floating-point number between -2.0 and 2.0 that determines how strongly the AI avoids repeating phrases, where higher values produce more diverse wording.
+* `temperature`: A floating-point number between 0.0 and 2.0 controlling the randomness of the response, with lower values yielding more predictable, focused answers and higher values generating more creative, varied outputs.
+* `timeout`: An integer specifying the maximum number of seconds to wait for Mistral's service to respond before terminating the request attempt.
+
+### Returns
+Returns a tuple containing two elements: a string with the AI's response content (with leading and trailing whitespace removed), and the complete response object from the Mistral API that includes additional metadata about the request processing and response details.
+
+---
+
+## def GetxAI(self,apikey,messages,model,freqpenalty,temperature,timeout):
+
+### Non-technical
+This function connects to a specialized artificial intelligence service to generate thoughtful responses in ongoing conversations, carefully considering the discussion history and adjusting its approach based on how creative or focused the responses should be, while handling any communication issues that might arise during the process to ensure users receive clear, well-formatted replies that continue the dialogue naturally.
+
+### Technical
+*   `apikey`: A string containing the authentication key required to access the AI service; without a valid key, the function cannot establish a connection to the service.
+*   `messages`: A list of message objects representing the conversation history, where each message has a role and content; this shapes the context and direction of the AI's response.
+*   `model`: A string specifying which AI model to use for generating responses; different models offer varying capabilities, response quality, and processing characteristics.
+*   `freqpenalty`: A floating-point number between -2.0 and 2.0 that controls repetition avoidance; higher values make the AI less likely to repeat phrases, increasing response diversity.
+*   `temperature`: A floating-point number between 0.0 and 2.0 that influences response creativity; lower values produce more predictable, focused responses while higher values encourage more varied, imaginative outputs.
+*   `timeout`: An integer representing the maximum number of seconds to wait for a response from the service before terminating the request.
+
+### Returns
+Returns a tuple containing two elements: a string representing the AI's response text with leading and trailing whitespace removed, and an object containing the complete response data from the AI service including metadata about the interaction.
+
+---
+
+## def GetGoogleAI(self,apikey,messages,model,freqpenalty,temperature,timeout,UseOpenAI=False):
+
+### Non-technical
+This function acts as a bridge between your application and Google's artificial intelligence services, allowing you to send questions and conversation history to receive thoughtful responses. It intelligently adapts to different ways of communicating with Google's AI systems, either through a familiar interface used by other services or through Google's specialized connection method. The function carefully manages how the AI responds by adjusting creativity levels and ensuring appropriate boundaries are maintained, while also monitoring for any communication issues that might require retrying the request. It processes your conversation context to provide relevant, coherent answers that build upon previous interactions, making your AI experience smooth and natural.
+
+### Technical
+*   `apikey`: A string containing the authentication key required to access Google's AI services; without a valid key, the function cannot establish a connection to the service.
+*   `messages`: A list of conversation history items where each contains a role and content; this provides contextual information that shapes the AI's understanding and response.
+*   `model`: A string specifying which Google AI model to utilize; different models offer varying capabilities, speed, and quality of responses.
+*   `freqpenalty`: A floating-point number between 0 and 2 that controls repetition avoidance; higher values discourage the AI from repeating phrases while lower values allow more repetition.
+*   `temperature`: A floating-point number between 0 and 1 that regulates response creativity; lower values produce more focused, predictable answers while higher values increase variability and creative exploration.
+*   `timeout`: An integer representing the maximum seconds to wait for a response before terminating the request; prevents the application from hanging indefinitely during service delays.
+*   `UseOpenAI`: A boolean determining the communication method; when true, uses an OpenAI-compatible interface for easier integration with existing code, and when false, uses Google's native connection approach.
+
+### Returns
+Returns a tuple containing two elements: the first element is a string with the AI's response text, and the second element is an object containing the complete response data from the AI service; if an error occurs during the request, it returns `(None, None)`.
+
+---
+
+## def GetGoogleAI(self, apikey, messages, model, freqpenalty, temperature, timeout, UseOpenAI=False):
+
+### Non-technical
+This function helps your application connect to Google's artificial intelligence services to get thoughtful responses to questions or requests, working behind the scenes to translate your conversation into a format Google's system understands while respecting your preferences for creativity and safety, then delivering the AI's reply in a way your application can easily use, whether you're building a helpful assistant, creative tool, or information service that needs reliable access to advanced language understanding.
+
+### Technical
+*   `apikey`: A string containing the authentication key required to access Google's AI services; without a valid key, the connection fails
+*   `messages`: A list of conversation history items with roles and content; determines the context the AI considers when formulating its response
+*   `model`: A string specifying which Google AI model to utilize; different models offer varying capabilities, speed, and quality for different tasks
+*   `freqpenalty`: A floating-point value between -2.0 and 2.0 that influences repetition patterns; higher values discourage repetitive content in the response
+*   `temperature`: A floating-point value between 0.0 and 1.0 controlling response randomness; lower values produce more focused, predictable outputs while higher values generate more creative, varied responses
+*   `timeout`: An integer representing maximum seconds to wait for service response; prevents indefinite waiting during connectivity issues or service delays
+*   `UseOpenAI`: A boolean determining interface approach; when true uses OpenAI-compatible protocol, when false uses Google's native protocol affecting request formatting and feature availability
+
+### Returns
+Returns a tuple containing two elements: a string with the AI-generated response text and an object with detailed completion information; if the request fails completely, returns `None` for both elements.
+
+---
+
+## def GetOpenRouter(self,apikey,messages,model,freqpenalty,temperature,timeout):
+
+### Non-technical
+This function connects to a service that provides access to various artificial intelligence models through a single interface. It takes your conversation history and specific settings to generate a thoughtful reply from the selected AI model. The system carefully manages the connection process, ensuring your request is properly formatted and delivered to the service, then handles the response to provide you with a clean, well-structured answer that continues your conversation naturally while monitoring the entire process to ensure reliability and proper completion.
+
+### Technical
+* `apikey` - A string containing the authentication key needed to access the OpenRouter service; without a valid key, the connection will be denied
+* `messages` - A list of conversation history items, each containing role and content information; this shapes the context and influences the AI's understanding of the conversation
+* `model` - A string specifying which AI model to use for generating responses; different models have varying capabilities and response styles
+* `freqpenalty` - A floating-point number between -2.0 and 2.0 that controls repetition in responses; higher values discourage repetitive content
+* `temperature` - A floating-point number between 0.0 and 2.0 that affects response creativity; lower values produce more predictable responses while higher values increase randomness
+* `timeout` - An integer representing the maximum time in seconds to wait for a response; prevents the system from hanging indefinitely if the service is slow or unavailable
+
+### Returns
+Returns a tuple containing two elements: a string with the AI's response text (with leading/trailing whitespace removed) and the complete response object from the API that includes metadata about the completion process.
+
+---
+
+## def GetAnthropic(self,apikey,messages,model,freqpenalty,temperature,timeout):
+
+### Non-technical
+This function helps you have conversations with an AI assistant by securely sending your questions and chat history to a specialized service that crafts thoughtful replies, using your preferred settings to shape how creative or focused the responses should be while ensuring the interaction completes within a reasonable timeframe.
+
+### Technical
+* `apikey`: A string containing the secret authentication key required to access the AI service, ensuring secure communication with the provider's servers.
+* `messages`: A list of dictionaries representing conversation history where each entry has role and content details, providing essential context for generating relevant responses.
+* `model`: A string specifying which version of the AI technology to utilize, directly influencing the quality, capabilities, and characteristics of the generated output.
+* `freqpenalty`: A floating-point number between 0 and 2 that controls repetition patterns in responses, with higher values making the AI less likely to repeat phrases or ideas.
+* `temperature`: A floating-point number between 0 and 1 that determines the balance between predictable accuracy and creative variation in responses, where lower values yield more consistent answers.
+* `timeout`: An integer representing the maximum number of seconds to wait for the AI service to deliver a response before automatically canceling the request.
+
+### Returns
+Returns a tuple containing two elements: a string with the cleaned AI-generated response text and an object containing detailed metadata about the API interaction and response processing.
+
+---
+
+## def GetHuggingFace(self,apikey,messages,model,freqpenalty,temperature,timeout):
+
+### Non-technical
+This function connects to a language model service to generate responses based on conversation history. It takes your conversation so far and sends it to the AI system, which then crafts a thoughtful reply considering how creative or focused you want the response to be. The function manages the connection to the service, handles the conversation flow, and brings back the AI's response in a clean, readable format that continues your discussion naturally. It's designed to make interacting with advanced language models seamless and straightforward, allowing you to focus on the conversation rather than technical details.
+
+### Technical
+* `apikey` - A string containing the authentication key needed to access the Hugging Face service; without a valid key, the function cannot connect to the AI service
+* `messages` - A list of message dictionaries representing the conversation history, where each message has a role (like "user" or "assistant") and content; this provides context for the AI to generate appropriate responses
+* `model` - A string specifying which AI model to use for generating responses; different models have varying capabilities, knowledge, and response styles
+* `freqpenalty` - A floating-point number between -2.0 and 2.0 that controls how much the AI avoids repeating itself; higher values make the AI less likely to repeat phrases
+* `temperature` - A floating-point number between 0.0 and 2.0 that controls the randomness of the AI's responses; lower values make responses more predictable and focused, while higher values make them more creative and varied
+* `timeout` - An integer representing the maximum number of seconds to wait for a response from the service; if the service doesn't respond within this time, the request is cancelled
+
+### Returns
+Returns a tuple containing two elements: a string representing the AI's response text, and a completion object containing detailed information about the API response including metadata, token usage, and other technical details from the Hugging Face service.
+
+---
+
+## def GetTogetherAI(self,apikey,messages,model,freqpenalty,temperature,timeout):
+
+### Non-technical
+This function connects you to an AI assistant through a specific service provider, allowing you to have conversations where the AI remembers previous messages and responds according to your chosen personality and creativity settings. It takes your conversation history along with specific parameters that shape how the AI thinks and responds, sends this information securely to the service, waits for the AI to craft its reply, checks that everything went smoothly, and then delivers the response back to you while keeping track of how the interaction unfolded. This creates a seamless experience where you can engage in meaningful dialogue with the AI, with the system automatically managing the technical details behind the scenes so you can focus on the conversation itself.
+
+### Technical
+* `apikey`: A string containing the authentication key needed to access the Together AI service; without a valid key, the connection will fail
+* `messages`: A list of conversation history items that provide context for the AI; more detailed history can lead to more coherent and contextually appropriate responses
+* `model`: A string specifying which AI model to use for generating responses; different models have varying capabilities, knowledge cutoffs, and response styles
+* `freqpenalty`: A floating-point number between -2.0 and 2.0 that controls how much the AI avoids repeating phrases; higher values make the output more diverse but potentially less coherent
+* `temperature`: A floating-point number between 0.0 and 2.0 that affects the randomness of the AI's responses; lower values make responses more predictable and focused, while higher values increase creativity and variability
+* `timeout`: An integer representing the maximum number of seconds to wait for a response from the AI service; if exceeded, the request will be terminated
+
+### Returns
+Returns a tuple containing two elements: a string with the AI's response text and an object containing the complete API response data from Together AI.
+
+---
+
+## def GetCohere(self,apikey,messages,model,freqpenalty,temperature,timeout):
+
+### Non-technical
+This function connects to an artificial intelligence service to generate thoughtful responses to conversations, automatically adjusting its approach when needed to ensure helpful and appropriate answers while maintaining the flow of dialogue without requiring the user to manage technical details or safety restrictions behind the scenes.
+
+### Technical
+*   `apikey`: A string containing the authentication key required to access the AI service, verifying the user's identity and permissions for the API connection.
+*   `messages`: A list of conversation history items that provide context for the AI, shaping the response based on previous interactions in the dialogue.
+*   `model`: A string specifying which version of the AI to use, with different models offering varying capabilities, response styles, and performance characteristics.
+*   `freqpenalty`: A numeric value between 0 and 1 that controls repetition in responses, where higher values discourage the AI from repeating itself too often.
+*   `temperature`: A numeric value between 0 and 1 that influences response creativity, with lower values producing more predictable answers and higher values generating more diverse and imaginative responses.
+*   `timeout`: A numeric value representing the maximum time in seconds to wait for a response before terminating the connection attempt.
+
+### Returns
+Returns a tuple containing two elements: the first element is a string with the AI's response text, and the second element is an object containing detailed information about the API call and its results.
+
+---
+
+## def GetOllama(self,apikey,messages,model,freqpenalty,temperature,timeout,seed=0,mt=2048):
+
+### Non-technical
+This function helps your computer talk to a special kind of artificial intelligence that runs locally on your machine, allowing it to understand your questions and provide thoughtful answers by carefully managing how the conversation flows, how creative or focused the responses should be, and making sure everything happens within a reasonable timeframe while maintaining the context of your discussion.
+
+### Technical
+*   `apikey`: A string containing authentication credentials (though not actively used in this implementation as Ollama typically operates without keys for local usage)
+*   `messages`: A list of dictionaries representing the conversation history, where each dictionary contains roles and content that form the context for generating responses
+*   `model`: A string specifying which language model to use for generating responses, determining the AI's capabilities and knowledge base
+*   `freqpenalty`: A floating-point number between 0 and 2 that controls how much the AI avoids repeating itself, with higher values producing more varied responses
+*   `temperature`: A floating-point number between 0 and 2 that determines the randomness of responses, where lower values yield more predictable answers and higher values create more creative outputs
+*   `timeout`: An integer representing the maximum number of seconds to wait for a response before giving up
+*   `seed`: An integer that, when set to a specific value, ensures identical responses for identical inputs, with 0 meaning no fixed pattern
+*   `mt`: An integer specifying the maximum context window size in tokens, determining how much conversation history the AI can consider when formulating responses
+
+### Returns
+Returns a tuple containing two elements: a string with the AI's response content and a dictionary with the complete response object from the Ollama API, including metadata about the generation process.
+
+---
+
+## def GetPerplexity(self,apikey,messages,model,freqpenalty,temperature,timeout):
+
+### Non-technical
+This function connects to an artificial intelligence service to obtain thoughtful and contextually appropriate responses to questions or conversation prompts by securely transmitting the discussion history and receiving well-crafted answers that maintain the flow of dialogue while adhering to content guidelines and user preferences.
+
+### Technical
+*   `apikey`: A string containing the secret authentication key required to access the AI service, must be kept confidential and properly formatted for API authorization
+*   `messages`: A list of conversation exchanges providing context for the AI, where each message has a role and content that collectively shape the response's relevance and continuity
+*   `model`: A string specifying which version of the artificial intelligence to utilize, determining the response quality, knowledge scope, and processing capabilities
+*   `freqpenalty`: A floating-point number between 0 and 2 that controls repetition in responses, with higher values making the AI less likely to repeat phrases or concepts
+*   `temperature`: A floating-point number between 0 and 1 that determines the creativity and randomness of responses, with lower values producing more predictable answers and higher values yielding more diverse outputs
+*   `timeout`: An integer representing the maximum seconds to wait for the AI service to respond, preventing indefinite waiting if the service is unresponsive or experiencing delays
+
+### Returns
+Returns a tuple containing two elements: a string with the AI's response text and a dictionary with detailed information about the response generation process including metadata and potential citations.
+
+---
+
+## def GetPersona(basename,channel=None,nsfw=False):
+
+### Non-technical
+This function helps an AI assistant find the perfect personality settings for different situations by checking through various configuration files in a specific order. It first looks for specialized settings tailored to a particular conversation channel with mature content options when appropriate, then checks for the same channel with standard content settings, followed by general mature content settings, and finally general standard settings. If it locates a matching configuration file, it delivers the personality instructions in a properly formatted way; otherwise, it indicates that no suitable personality setting could be found, ensuring the AI always has appropriate guidance for its interactions.
+
+### Technical
+*   `basename`: A string representing the core identity name of the persona configuration to search for, determining which set of personality files to examine.
+*   `channel`: An optional string specifying a particular communication context or platform where the AI operates, which influences whether channel-specific persona configurations are considered.
+*   `nsfw`: A boolean value indicating whether mature content settings should be included in the search, with `True` enabling NSFW configurations and `False` restricting to standard content only.
+
+### Returns
+Returns a string containing the properly formatted persona configuration text with newline characters escaped and quotes sanitized, or returns `None` if no matching persona configuration file exists in the expected locations.
